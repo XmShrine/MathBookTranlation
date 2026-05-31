@@ -1,0 +1,2414 @@
+\documentclass[12pt]{ctexart}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{longtable}
+\setlist[enumerate]{itemsep=0.2em,topsep=0.3em}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.25em}
+
+\title{Apostol《Mathematical Analysis》书页 388--433 译稿}
+\author{}
+\date{}
+
+\begin{document}
+\setcounter{secnumdepth}{0}
+\maketitle
+
+\section*{说明}
+本文是对 Apostol《Mathematical Analysis》书本页码 388--433 的中文翻译整理，覆盖第 14 章《重黎曼积分》与第 15 章《重勒贝格积分》的相应内容。数学公式尽量保持原式，图形仅保留文字说明而未重绘原图。
+
+\section{第14章 重黎曼积分}
+
+\subsection{14.1 引言}
+一维的黎曼积分 $\int_a^b f(x)\,dx$ 可以推广：把区间 $[a,b]$ 替换成 $n$ 维区域，在该区域上 $f$ 有定义且有界。为了这个目的，在 $\mathbb{R}^n$ 中最简单的区域是 $n$ 维区间。例如，在 $\mathbb{R}^2$ 中，我们取一个矩形 $I$，把它划分成若干小矩形 $I_k$，并考虑形如
+\[
+\sum f(x_k,y_k)\,A(I_k)
+\]
+的黎曼和，其中 $(x_k,y_k)\in I_k$，而 $A(I_k)$ 表示 $I_k$ 的面积。这便引出二重积分的概念。类似地，在 $\mathbb{R}^3$ 中，我们使用长方体，将其分割成更小的长方体 $I_k$，并考虑
+\[
+\sum f(x_k,y_k,z_k)\,V(I_k),
+\]
+其中 $(x_k,y_k,z_k)\in I_k$，$V(I_k)$ 为 $I_k$ 的体积，于是得到三重积分的概念。讨论 $\mathbb{R}^n$ 中的重积分也同样容易，只要我们对面积和体积的概念作出合适的推广即可。这种“广义体积”称为\textbf{测度}（measure）或\textbf{含量}（content），下一节将给出定义。
+
+\subsection{14.2 $\mathbb{R}^n$ 中有界区间的测度}
+设 $A_1,\dots,A_n$ 是 $\mathbb{R}^1$ 中的 $n$ 个一般区间；也就是说，每个 $A_k$ 可以是有界的、无界的、开区间、闭区间或半开区间。形如
+\[
+A=A_1\times\cdots\times A_n=\{(x_1,\dots,x_n):x_k\in A_k\text{ for }k=1,2,\dots,n\}
+\]
+的 $\mathbb{R}^n$ 中的集合称为一个一般的 $n$ 维区间。我们也允许退化情形，即其中某些 $A_k$ 只含一个点。
+
+如果每个 $A_k$ 在 $\mathbb{R}^1$ 中是开、闭或有界的，那么 $A$ 在 $\mathbb{R}^n$ 中也具有相应性质。
+
+如果每个 $A_k$ 都有界，则 $A$ 的 $n$ 维测度（或 $n$ 测度）记作 $\mu(A)$，定义为
+\[
+\mu(A)=\mu(A_1)\cdots \mu(A_n),
+\]
+其中 $\mu(A_k)$ 是 $A_k$ 的一维测度（长度）。当 $n=2$ 时，这称为 $A$ 的\textbf{面积}；当 $n=3$ 时，称为 $A$ 的\textbf{体积}。注意若某个 $k$ 使得 $\mu(A_k)=0$，则 $\mu(A)=0$。
+
+现在回到 $\mathbb{R}^n$ 中的黎曼积分。与一维情形 $n=1$ 相比，本质差别只在于原本用来衡量子区间长度的量 $\Delta x_k=x_k-x_{k-1}$，现在被 $n$ 维子区间 $I_k$ 的测度 $\mu(I_k)$ 所取代。既然整个理论沿着与一维情形完全相同的路线展开，后面的讨论里我们将省略许多细节。
+
+\subsection{14.3 定义在 $\mathbb{R}^n$ 中紧区间上的有界函数的黎曼积分}
+\paragraph{定义 14.1.} 设 $A=A_1\times\cdots\times A_n$ 是 $\mathbb{R}^n$ 中一个紧区间。若 $P_k$ 是 $A_k$ 的一个划分，则笛卡儿积
+\[
+P=P_1\times\cdots\times P_n
+\]
+称为 $A$ 的一个划分。如果 $P_k$ 将 $A_k$ 分成 $m_k$ 个一维子区间，那么 $P$ 就把 $A$ 分解成
+\[
+m=m_1\cdots m_n
+\]
+个 $n$ 维区间（称为子区间）。若 $P\subseteq P'$，则称划分 $P'$ 比 $P$ 更细。$A$ 的所有划分组成的集合记作 $\mathscr P(A)$。
+
+图 14.1 展示了 $\mathbb{R}^2$ 与 $\mathbb{R}^3$ 中区间的划分。
+
+\paragraph{定义 14.2.} 设 $f$ 定义在 $\mathbb{R}^n$ 中的一个紧区间 $I$ 上并且有界。若 $P$ 把 $I$ 分成 $m$ 个子区间 $I_1,\dots,I_m$，并且在每个 $I_k$ 中取一点 $t_k\in I_k$，则称
+\[
+S(P,f)=\sum_{k=1}^m f(t_k)\mu(I_k)
+\]
+为一个\textbf{黎曼和}。如果存在一个实数 $A$，使得对每个 $\varepsilon>0$ 都存在 $I$ 的某个划分 $P_\varepsilon$，只要 $P$ 比 $P_\varepsilon$ 更细，就有
+\[
+|S(P,f)-A|<\varepsilon
+\]
+对一切黎曼和 $S(P,f)$ 都成立，那么称 $f$ 在 $I$ 上\textbf{黎曼可积}，记作 $f\in R$ on $I$。当这样的数 $A$ 存在时，它是唯一确定的，记为
+\[
+\int_I f\,dx,\qquad \int_I f(x)\,dx,
+\qquad \text{或}\qquad \int_I f(x_1,\dots,x_n)\,d(x_1,\dots,x_n).
+\]
+
+\paragraph{注记.} 当 $n>1$ 时，这个积分称为\textbf{重积分}或\textbf{$n$ 重积分}。当 $n=2,3$ 时，分别称为二重积分、三重积分。与一维情形一样，符号 $\int_I f(x)\,dx$ 中的 $x$ 只是一个\textbf{哑变量}，可以用任何方便的符号代替。记号
+\[
+\int_I f(x_1,\dots,x_n)\,dx_1\cdots dx_n
+\]
+也常被使用。二重积分有时写成两个积分号，三重积分写成三个积分号，例如
+\[
+\iint_I f(x,y)\,dx\,dy,
+\qquad
+\iiint_I f(x,y,z)\,dx\,dy\,dz.
+\]
+
+\paragraph{定义 14.3.} 设 $f$ 在 $\mathbb{R}^n$ 中紧区间 $I$ 上定义且有界。若 $P$ 将 $I$ 分成 $m$ 个子区间 $I_1,\dots,I_m$，令
+\[
+m_k(f)=\inf\{f(x):x\in I_k\},
+\qquad
+M_k(f)=\sup\{f(x):x\in I_k\}.
+\]
+则称
+\[
+U(P,f)=\sum_{k=1}^m M_k(f)\mu(I_k),
+\qquad
+L(P,f)=\sum_{k=1}^m m_k(f)\mu(I_k)
+\]
+分别为 $f$ 的\textbf{上黎曼和}与\textbf{下黎曼和}。相应地，定义上、下黎曼积分为
+\[
+\overline{\int_I} f\,dx=\inf\{U(P,f):P\in\mathscr P(I)\},
+\qquad
+\underline{\int_I} f\,dx=\sup\{L(P,f):P\in\mathscr P(I)\}.
+\]
+若对任意 $\varepsilon>0$，存在划分 $P_0$，只要 $P$ 比 $P_0$ 更细，就有
+\[
+U(P,f)-L(P,f)<\varepsilon,
+\]
+则称 $f$ 在 $I$ 上满足\textbf{黎曼条件}。
+
+与一维情形一样，上、下积分满足下列性质：
+\begin{enumerate}[label=\alph*)]
+\item
+\[
+\overline{\int_I}(f+g)\,dx\le \overline{\int_I}f\,dx+\overline{\int_I}g\,dx,
+\]
+\[
+\underline{\int_I}(f+g)\,dx\ge \underline{\int_I}f\,dx+\underline{\int_I}g\,dx.
+\]
+\item 若区间 $I$ 被分解为两个互不重叠区间 $I_1,I_2$ 的并，则
+\[
+\overline{\int_I} f\,dx=\overline{\int_{I_1}} f\,dx+\overline{\int_{I_2}} f\,dx,
+\qquad
+\underline{\int_I} f\,dx=\underline{\int_{I_1}} f\,dx+\underline{\int_{I_2}} f\,dx.
+\]
+\end{enumerate}
+下面定理的证明与定理 7.19 基本相同，因此略去。
+
+\paragraph{定理 14.4.} 设 $f$ 在 $\mathbb{R}^n$ 的紧区间 $I$ 上定义且有界，则下列命题等价：
+\begin{enumerate}[label=\roman*)]
+\item $f\in R$ on $I$；
+\item $f$ 在 $I$ 上满足黎曼条件；
+\item
+\[
+\underline{\int_I}f\,dx=\overline{\int_I}f\,dx.
+\]
+\end{enumerate}
+
+\subsection{14.4 零测集与重黎曼积分存在的勒贝格判别法}
+如果对任意 $\varepsilon>0$，集合 $T\subset \mathbb{R}^n$ 能被一族可数个 $n$ 维区间覆盖，并且这些区间的 $n$ 维测度之和小于 $\varepsilon$，则称 $T$ 是一个\textbf{$n$ 维零测集}。
+
+与一维情形一样，可数个 $n$ 维零测集的并仍是 $n$ 维零测集。若 $m<n$，则把 $\mathbb{R}^m$ 的任一子集看成 $\mathbb{R}^n$ 的子集时，它的 $n$ 维测度为零。
+
+如果性质 $P$ 在集合 $S\subset\mathbb{R}^n$ 上除一个 $n$ 维零测集外处处成立，则称 $P$ 在 $S$ 上\textbf{几乎处处}成立。
+
+关于一维黎曼积分存在性的勒贝格判别法，在重积分情形下也有直接的推广，其证明与定理 7.48 的证明类似。
+
+\paragraph{定理 14.5.} 设 $f$ 在 $\mathbb{R}^n$ 的紧区间 $I$ 上定义且有界，则 $f\in R$ on $I$ 当且仅当 $f$ 在 $I$ 中的不连续点集是一个 $n$ 维零测集。
+
+\subsection{14.5 用迭代积分计算重积分}
+在初等微积分中，读者已经学会通过对每个变量逐次积分来计算某些二重积分与三重积分。例如，若 $f$ 是定义在 $xy$ 平面上紧矩形
+\[
+Q=\{(x,y):a\le x\le b,\ c\le y\le d\}
+\]
+上的连续函数，则对每个固定的 $y\in[c,d]$，由
+\[
+F(x)=f(x,y)
+\]
+定义的函数在 $[a,b]$ 上连续（因此可积）。积分 $\int_a^b F(x)\,dx$ 依赖于 $y$，于是定义出一个新函数
+\[
+G(y)=\int_a^b f(x,y)\,dx.
+\]
+该函数 $G$ 是连续的（由定理 7.38），因此在 $[c,d]$ 上可积。积分 $\int_c^d G(y)\,dy$ 恰好等于二重积分 $\int_Q f(x,y)\,d(x,y)$，也就是说
+\[
+\int_Q f(x,y)\,d(x,y)=\int_c^d\left[\int_a^b f(x,y)\,dx\right]dy. \tag{1}
+\]
+这个公式稍后证明。现在的问题是：当 $f$ 只是可积而不一定连续时，类似结论是否仍然成立？我们立刻会看到，一些困难是不可避免的。例如，对某些 $y$，内层积分 $\int_a^b f(x,y)\,dx$ 甚至可能不存在，尽管二重积分存在。事实上，若 $f$ 在整条线段
+\[
+y=y_0,\qquad a\le x\le b
+\]
+上的每一点都不连续，则 $\int_a^b f(x,y_0)\,dx$ 就可能不存在。然而，这条线段是一个二维测度为零的集合，因此不影响 $f$ 在整个矩形 $Q$ 上的可积性。在这种情况下，我们必须借助上、下积分来得到 (1) 的合适推广。
+
+\paragraph{定理 14.6.} 设 $f$ 在紧矩形
+\[
+Q=[a,b]\times[c,d]\subset\mathbb{R}^2
+\]
+上定义且有界。则有：
+\begin{enumerate}[label=\roman*)]
+\item
+\[
+\underline{\int_Q}f\,d(x,y)
+\le
+\int_a^b\left[\underline{\int_c^d}f(x,y)\,dy\right]dx
+\le
+\int_a^b\left[\overline{\int_c^d}f(x,y)\,dy\right]dx
+\le
+\overline{\int_Q}f\,d(x,y).
+\]
+\item 把 (i) 中的 $\int_c^d$ 全部替换为 $\int_a^b$，结论仍成立。
+\item
+\[
+\underline{\int_Q}f\,d(x,y)
+\le
+\int_c^d\left[\underline{\int_a^b}f(x,y)\,dx\right]dy
+\le
+\int_c^d\left[\overline{\int_a^b}f(x,y)\,dx\right]dy
+\le
+\overline{\int_Q}f\,d(x,y).
+\]
+\item 把 (iii) 中的 $\int_a^b$ 全部替换为 $\int_c^d$，结论仍成立。
+\item 当 $\int_Q f(x,y)\,d(x,y)$ 存在时，
+\[
+\int_Q f(x,y)\,d(x,y)
+=
+\int_a^b\left[\int_c^d f(x,y)\,dy\right]dx
+=
+\int_c^d\left[\int_a^b f(x,y)\,dx\right]dy.
+\]
+\end{enumerate}
+
+\paragraph{证明.} 为证明 (i)，定义函数
+\[
+\overline F(x)=\overline{\int_c^d} f(x,y)\,dy,\qquad x\in[a,b].
+\]
+则对每个 $x\in[a,b]$，都有
+\[
+|\overline F(x)|\le M(d-c),
+\]
+其中
+\[
+M=\sup\{|f(x,y)|:(x,y)\in Q\},
+\]
+因此我们可以考虑积分
+\[
+\overline I=\int_a^b \overline F(x)\,dx=
+\int_a^b\left[\overline{\int_c^d} f(x,y)\,dy\right]dx.
+\]
+类似地，定义
+\[
+\underline I=\int_a^b \underline F(x)\,dx=
+\int_a^b\left[\underline{\int_c^d} f(x,y)\,dy\right]dx.
+\]
+取 $[a,b]$ 的一个划分
+\[
+P_1=\{x_0,x_1,\dots,x_n\},
+\]
+以及 $[c,d]$ 的一个划分
+\[
+P_2=\{y_0,y_1,\dots,y_m\}.
+\]
+则 $P=P_1\times P_2$ 将 $Q$ 划分为 $mn$ 个小矩形 $Q_{ij}$，并定义
+\[
+\overline I_{ij}=\int_{x_{i-1}}^{x_i}\left[\overline{\int_{y_{j-1}}^{y_j}}f(x,y)\,dy\right]dx,
+\]
+以及
+\[
+\underline I_{ij}=\int_{x_{i-1}}^{x_i}\left[\underline{\int_{y_{j-1}}^{y_j}}f(x,y)\,dy\right]dx.
+\]
+由于
+\[
+\overline I=\sum_{j=1}^m\sum_{i=1}^n \overline I_{ij},
+\qquad
+\underline I=\sum_{j=1}^m\sum_{i=1}^n \underline I_{ij},
+\]
+我们只需估计每个 $\overline I_{ij}$ 与 $\underline I_{ij}$。若记
+\[
+m_{ij}=\inf\{f(x,y):(x,y)\in Q_{ij}\},
+\qquad
+M_{ij}=\sup\{f(x,y):(x,y)\in Q_{ij}\},
+\]
+则对任意固定的 $x\in[x_{i-1},x_i]$，有
+\[
+m_{ij}(y_j-y_{j-1})
+\le
+\underline{\int_{y_{j-1}}^{y_j}}f(x,y)\,dy
+\le
+\overline{\int_{y_{j-1}}^{y_j}}f(x,y)\,dy
+\le
+M_{ij}(y_j-y_{j-1}).
+\]
+因此
+\[
+m_{ij}(x_i-x_{i-1})(y_j-y_{j-1})
+\le \underline I_{ij}
+\le \overline I_{ij}
+\le M_{ij}(x_i-x_{i-1})(y_j-y_{j-1}).
+\]
+也就是说，
+\[
+m_{ij}\mu(Q_{ij})\le \underline I_{ij}\le \overline I_{ij}\le M_{ij}\mu(Q_{ij}).
+\]
+对 $i,j$ 求和便得
+\[
+L(P,f)\le \underline I\le \overline I\le U(P,f).
+\]
+因为这对任意划分 $P$ 都成立，于是
+\[
+\underline{\int_Q}f\,d(x,y)
+\le \underline I
+\le \overline I
+\le \overline{\int_Q}f\,d(x,y),
+\]
+这就证明了 (i)。
+
+很明显，若把函数 $\overline F$ 改定义为
+\[
+\overline F(y)=\overline{\int_a^b}f(x,y)\,dx,
+\]
+并把变量 $x,y$ 的角色互换，则前面的证明同样给出结论 (iii)。命题 (ii) 与 (iv) 也可用完全相同的方式证明，只要把所有下积分都换成上积分即可。
+
+最后，(v) 立刻由 (i) 到 (iv) 推出。
+
+\paragraph{注记.} 迭代积分
+\[
+\int_a^b\left[\int_c^d f(x,y)\,dy\right]dx,
+\qquad
+\int_c^d\left[\int_a^b f(x,y)\,dx\right]dy
+\]
+的存在，并不推出 $\int_Q f(x,y)\,d(x,y)$ 必存在。反例见习题 14.7。
+
+在说明定理 14.6 在 $\mathbb{R}^n$ 中的类似结果之前，先引入一些记号。若 $k\le n$，则满足 $x_k=0$ 的所有点构成的 $\mathbb{R}^n$ 子集称为坐标超平面 $\Pi_k$。若 $S\subset\mathbb{R}^n$，则它到 $\Pi_k$ 上的投影 $S_k$ 定义为把每个点 $(x_1,\dots,x_n)\in S$ 映到
+\[
+(x_1,\dots,x_{k-1},0,x_{k+1},\dots,x_n)
+\]
+所得的像。容易说明此映射在 $S$ 上连续。因此若 $S$ 紧，则每个投影 $S_k$ 也紧；若 $S$ 连通，则每个 $S_k$ 也连通。$\mathbb{R}^3$ 中的投影见图 14.2。
+
+与定理 14.6 完全类似的定理对 $n$ 重积分也成立。只需说明 $n=3$ 时的推广即可。设 $f$ 在紧长方体
+\[
+Q=[a_1,b_1]\times[a_2,b_2]\times[a_3,b_3]\subset\mathbb{R}^3
+\]
+上定义且有界。则定理 14.6(i) 对应地变为
+\[
+\underline{\int_Q}f\,dx
+\le
+\int_{a_1}^{b_1}\left[\underline{\int_{Q_1}}f(x_2,x_3)\,d(x_2,x_3)\right]dx_1
+\le
+\int_{a_1}^{b_1}\left[\overline{\int_{Q_1}}f(x_2,x_3)\,d(x_2,x_3)\right]dx_1
+\le
+\overline{\int_Q}f\,dx, \tag{2}
+\]
+其中 $Q_1$ 是 $Q$ 在坐标平面 $\Pi_1$ 上的投影。若 $\int_Q f(x)\,dx$ 存在，则定理 14.6(v) 的对应式为
+\[
+\int_Q f(x)\,dx
+=
+\int_{a_1}^{b_1}\left[\int_{Q_1} f\,d(x_2,x_3)\right]dx_1
+=
+\int_{Q_1}\left[\int_{a_1}^{b_1}f\,dx_1\right]d(x_2,x_3). \tag{3}
+\]
+对于投影 $Q_2,Q_3$ 也有类似公式。读者应不难写出 $n$ 重积分的对应表述（可用定理 14.6 的方法证明）。其中最重要的特例可写成下述形式。
+
+\paragraph{定理 14.7.} 设 $f$ 在紧区间
+\[
+Q=[a_1,b_1]\times\cdots\times[a_n,b_n]\subset\mathbb{R}^n
+\]
+上定义且有界，并假设 $\int_Q f(x)\,dx$ 存在，则
+\[
+\int_Q f\,dx
+=
+\int_{a_1}^{b_1}\left[\int_{Q_1}f(x_2,\dots,x_n)\,d(x_2,\dots,x_n)\right]dx_1
+=
+\int_{Q_1}\left[\int_{a_1}^{b_1}f\,dx_1\right]d(x_2,\dots,x_n).
+\]
+如果把上积分改为下积分，并将 $Q_1$ 改为 $Q_k$（$Q$ 在 $\Pi_k$ 上的投影），也有类似公式。
+
+\subsection{14.6 $\mathbb{R}^n$ 中 Jordan 可测集}
+到目前为止，重积分 $\int_I f(x)\,dx$ 只对区间 $I$ 定义。这对于积分应用来说显然过于局限。把定义推广到更一般的集合并不困难，这类集合称为\textbf{Jordan 可测集}，本节专门讨论。定义中要用到集合在 $\mathbb{R}^n$ 中的边界概念。回忆：若对点 $x\in\mathbb{R}^n$ 的每一个 $n$ 维球 $B(x)$ 都同时含有 $S$ 中的点和不属于 $S$ 的点，则称 $x$ 是 $S$ 的一个\textbf{边界点}。所有边界点组成的集合称为 $S$ 的\textbf{边界}，记作 $\partial S$。
+
+\paragraph{定义 14.8.} 设 $S$ 是 $\mathbb{R}^n$ 中某个紧区间 $I$ 的子集。对 $I$ 的每个划分 $P$，定义 $\underline J(P,S)$ 为所有那些含有 $S$ 的内点的子区间的测度之和；定义 $\overline J(P,S)$ 为所有那些与 $S\cup\partial S$ 相交的子区间的测度之和。令
+\[
+\underline c(S)=\sup\{\underline J(P,S):P\in\mathscr P(I)\},
+\qquad
+\overline c(S)=\inf\{\overline J(P,S):P\in\mathscr P(I)\}.
+\]
+这两个数分别称为 $S$ 的（$n$ 维）\textbf{内 Jordan 含量}与\textbf{外 Jordan 含量}。若
+\[
+\underline c(S)=\overline c(S),
+\]
+则称 $S$ 是\textbf{Jordan 可测}的，这个共同值称为 $S$ 的\textbf{Jordan 含量}，记作 $c(S)$。
+
+容易验证，$\underline c(S)$ 与 $\overline c(S)$ 只依赖于 $S$ 本身，而与包含它的区间 $I$ 无关。并且
+\[
+0\le \underline c(S)\le \overline c(S).
+\]
+若 $S$ 的含量为零，则
+\[
+\underline c(S)=\overline c(S)=0.
+\]
+因此对每个 $\varepsilon>0$，$S$ 都能被有限个区间覆盖，并且这些区间测度之和小于 $\varepsilon$。注意：含量零是通过\textbf{有限覆盖}来描述的，而零测度是通过\textbf{可数覆盖}来描述的。任何含量零的集合都有测度零，但反之不一定成立。
+
+每个紧区间 $Q$ 都是 Jordan 可测集，且其含量 $c(Q)$ 等于其测度 $\mu(Q)$。若 $k<n$，则 $\mathbb{R}^k$ 中每个有界集的 $n$ 维含量都为零。
+
+$\mathbb{R}^2$ 中的 Jordan 可测集也说成有\textbf{面积} $c(S)$。在这种情形下，$\underline J(P,S)$ 与 $\overline J(P,S)$ 分别给出从“内部”和“外部”对面积的逼近。图 14.3 说明了这一点：浅色阴影矩形计入 $\underline J(P,S)$，深色阴影矩形计入 $\overline J(P,S)$。
+
+有界集具有 Jordan 含量当且仅当其边界“不太厚”。精确表述如下。
+
+\paragraph{定理 14.9.} 设 $S$ 是 $\mathbb{R}^n$ 中有界集，$\partial S$ 为其边界，则
+\[
+\overline c(\partial S)=\overline c(S)-\underline c(S).
+\]
+因此，$S$ 是 Jordan 可测的，当且仅当其边界 $\partial S$ 的含量为零。
+
+\paragraph{证明.} 设 $I$ 是一个包含 $S$ 和 $\partial S$ 的紧区间。则对 $I$ 的每个划分 $P$，都有
+\[
+\overline J(P,\partial S)=\overline J(P,S)-\underline J(P,S).
+\]
+因此
+\[
+\overline J(P,\partial S)\ge \overline c(S)-\underline c(S),
+\]
+从而
+\[
+\overline c(\partial S)\ge \overline c(S)-\underline c(S).
+\]
+为了证明反向不等式，给定任意 $\varepsilon>0$，取一个划分 $P_1$，使得
+\[
+\overline J(P_1,S)<\overline c(S)+\frac\varepsilon2,
+\]
+再取一个划分 $P_2$，使得
+\[
+\underline J(P_2,S)>\underline c(S)-\frac\varepsilon2.
+\]
+令 $P=P_1\cup P_2$。由于加细划分会使内和 $\underline J$ 增大、外和 $\overline J$ 减小，于是有
+\[
+\overline c(\partial S)
+\le \overline J(P,\partial S)
+=\overline J(P,S)-\underline J(P,S)
+\le \overline J(P_1,S)-\underline J(P_2,S)
+<\overline c(S)-\underline c(S)+\varepsilon.
+\]
+因为 $\varepsilon$ 任意，所以
+\[
+\overline c(\partial S)\le \overline c(S)-\underline c(S).
+\]
+与前面的反向不等式合并，就得到
+\[
+\overline c(\partial S)=\overline c(S)-\underline c(S).
+\]
+证明完毕。
+
+\subsection{14.7 在 Jordan 可测集上的重积分}
+\paragraph{定义 14.10.} 设 $f$ 在 $\mathbb{R}^n$ 的有界 Jordan 可测集 $S$ 上定义且有界。取包含 $S$ 的紧区间 $I$，在 $I$ 上定义函数
+\[
+g(x)=
+\begin{cases}
+ f(x), & x\in S,\\
+ 0, & x\in I-S.
+\end{cases}
+\]
+如果积分 $\int_I g(x)\,dx$ 存在，则称 $f$ 在 $S$ 上\textbf{黎曼可积}，记作 $f\in R$ on $S$，并定义
+\[
+\int_S f(x)\,dx=\int_I g(x)\,dx.
+\]
+相应地，上积分与下积分也可类似定义，记作 $\overline{\int_S}f(x)\,dx$ 与 $\underline{\int_S}f(x)\,dx$。
+
+\paragraph{注记.} 通过考察逼近 $\int_I g(x)\,dx$ 的黎曼和，很容易看出 $\int_S f(x)\,dx$ 的值与用于包住 $S$ 的区间 $I$ 的选取无关。
+
+现在可以给出 $\int_S f(x)\,dx$ 存在的充要条件。
+
+\paragraph{定理 14.11.} 设 $S$ 是 $\mathbb{R}^n$ 中 Jordan 可测集，$f$ 在 $S$ 上定义且有界。则 $f\in R$ on $S$ 当且仅当 $f$ 在 $S$ 中的不连续点构成一个零测集。
+
+\paragraph{证明.} 设 $I$ 是包含 $S$ 的一个紧区间，并定义函数 $g$：当 $x\in S$ 时令 $g(x)=f(x)$，当 $x\in I-S$ 时令 $g(x)=0$。则 $f$ 的每个不连续点都是 $g$ 的不连续点。然而，$g$ 在 $S$ 的某些边界点上也可能不连续。由于 $S$ 是 Jordan 可测的，由定理 14.9 知
+\[
+\overline c(\partial S)=0.
+\]
+因此，$\partial S$ 的测度为零。于是 $g$ 在 $I$ 上的不连续点集是“$f$ 在 $S$ 上的不连续点集”与“$S$ 的某些边界点”之并。根据定理 14.5，$g\in R$ on $I$ 当且仅当这个并集的测度为零；而这又当且仅当 $f$ 在 $S$ 上的不连续点集的测度为零。于是结论成立。
+
+\subsection{14.8 作为黎曼积分表示的 Jordan 含量}
+\paragraph{定理 14.12.} 设 $S$ 是 $\mathbb{R}^n$ 中紧 Jordan 可测集，则常函数 $1$ 在 $S$ 上可积，并有
+\[
+c(S)=\int_S 1.
+\]
+
+\paragraph{证明.} 设 $I$ 是包含 $S$ 的一个紧区间，记 $\chi_S$ 为 $S$ 的特征函数。也就是说，
+\[
+\chi_S(x)=1\quad(x\in S),
+\qquad
+\chi_S(x)=0\quad(x\in I-S).
+\]
+$\chi_S$ 在 $I$ 中的不连续点恰好是 $S$ 的边界点，而这些点形成一个含量为零的集合。因此，按照定理 14.11，积分
+\[
+\int_S 1
+\]
+存在。
+
+设 $P$ 是 $I$ 的一个划分，把 $I$ 分成若干子区间 $I_1,\dots,I_m$，并令
+\[
+A=\{k:I_k\cap S\neq\varnothing\}.
+\]
+若 $k\in A$，则
+\[
+M_k(\chi_S)=\sup\{\chi_S(x):x\in I_k\}=1,
+\]
+若 $k\notin A$，则 $M_k(\chi_S)=0$。因此
+\[
+U(P,\chi_S)=\sum_{k=1}^m M_k(\chi_S)\mu(I_k)=\sum_{k\in A}\mu(I_k)=\overline J(P,S).
+\]
+对任意划分都如此，所以
+\[
+\overline{\int_I}\chi_S=\overline c(S)=c(S).
+\]
+另一方面，显然
+\[
+\underline{\int_I}\chi_S=\underline{\int_S}1,
+\qquad
+\overline{\int_I}\chi_S=\overline{\int_S}1.
+\]
+由于 $\int_S1$ 存在，上下积分相等，于是
+\[
+c(S)=\int_S1.
+\]
+证明完毕。
+
+\subsection{14.9 黎曼积分的可加性}
+下一个定理说明：对具有 Jordan 含量的集合，积分关于区域具有可加性。
+
+\paragraph{定理 14.13.} 设 $f\in R$ on $S$，其中 $S\subset\mathbb{R}^n$ 为 Jordan 可测集，并设
+\[
+S=A\cup B,
+\]
+其中 $A,B$ 都是 Jordan 可测的，且它们的内点互不相交。则 $f\in R$ on $A$，$f\in R$ on $B$，并且
+\[
+\int_S f(x)\,dx=\int_A f(x)\,dx+\int_B f(x)\,dx. \tag{4}
+\]
+
+\paragraph{证明.} 设 $I$ 是包含 $S$ 的紧区间，并定义函数
+\[
+g(x)=
+\begin{cases}
+ f(x),&x\in S,\\
+ 0,&x\in I-S.
+\end{cases}
+\]
+由定理 14.11 知，$\int_A f(x)\,dx$ 与 $\int_B f(x)\,dx$ 的存在，是 $\int_S f(x)\,dx$ 存在的一个直接推论。
+
+为了证明公式 (4)，设 $P$ 是 $I$ 的一个划分，并取一个黎曼和
+\[
+S(P,g)=\sum_{k=1}^m g(t_k)\mu(I_k).
+\]
+若记 $S_A$ 为那些来自包含 $A$ 中点的子区间的项之和，$S_B$ 类似定义，则可写成
+\[
+S(P,g)=S_A+S_B-S_C,
+\]
+其中 $S_C$ 由那些同时包含 $A$ 中点和 $B$ 中点的子区间所对应的项组成。特别地，凡同时落在两边边界 $\partial A$ 与 $\partial B$ 上的点都属于这一类子区间。现在 $S_A$ 是逼近 $\int_A f(x)\,dx$ 的黎曼和，$S_B$ 是逼近 $\int_B f(x)\,dx$ 的黎曼和。由于
+\[
+c(\partial A\cap\partial B)=0,
+\]
+当划分 $P$ 足够细时，$|S_C|$ 可以做得任意小。于是由这些观察立刻可推出定理中的等式
+\[
+\int_S f(x)\,dx=\int_A f(x)\,dx+\int_B f(x)\,dx.
+\]
+
+
+\paragraph{注记.} 公式 (4) 对上积分与下积分也成立。
+
+\paragraph{定理 14.14.} 设 $\varphi_1,\varphi_2$ 是定义在 $[a,b]$ 上的两个连续函数，且对每个 $x\in[a,b]$ 有
+\[
+\varphi_1(x)\le \varphi_2(x).
+\]
+定义平面集合
+\[
+S=\{(x,y):a\le x\le b,\ \varphi_1(x)\le y\le \varphi_2(x)\}.
+\]
+若 $f\in R$ on $S$，则
+\[
+\int_S f(x,y)\,d(x,y)=\int_a^b\left[\int_{\varphi_1(x)}^{\varphi_2(x)}f(x,y)\,dy\right]dx.
+\]
+
+\paragraph{注记.} 集合 $S$ 是 Jordan 可测的，因为其边界含量为零。对 $n$ 重积分也有类似陈述。
+
+图 14.4 说明了该定理中的区域类型。对那些能分解为有限个这种 Jordan 可测区域的集合，可以对每一部分分别应用迭代积分，再借助定理 14.13 把结果相加。
+
+\subsection{14.10 重积分的中值定理}
+与一维情形一样，重积分满足一个中值性质，它可作为下面定理的一个直接推论。
+
+\paragraph{定理 14.15.} 设 $f\in R$ 且 $g\in R$ on Jordan 可测集 $S\subset\mathbb{R}^n$。若对每个 $x\in S$ 都有
+\[
+f(x)\le g(x),
+\]
+则
+\[
+\int_S f(x)\,dx\le \int_S g(x)\,dx.
+\]
+
+\paragraph{定理 14.16（重积分的中值定理）.} 设 $g\in R$，$f\in R$ on Jordan 可测集 $S\subset\mathbb{R}^n$，并假设对每个 $x\in S$ 都有 $g(x)\ge 0$。令
+\[
+m=\inf f(S),\qquad M=\sup f(S).
+\]
+则存在某个实数 $\lambda\in[m,M]$，使得
+\[
+\int_S f(x)g(x)\,dx=\lambda\int_S g(x)\,dx. \tag{5}
+\]
+特别地，
+\[
+mc(S)\le \int_S f(x)\,dx\le Mc(S). \tag{6}
+\]
+如果进一步假设 $S$ 连通且 $f$ 在 $S$ 上连续，则由定理 4.38 知存在 $x_0\in S$ 使得 $\lambda=f(x_0)$，于是 (5) 变为
+\[
+\int_S f(x)g(x)\,dx=f(x_0)\int_S g(x)\,dx. \tag{7}
+\]
+特别地，
+\[
+\int_S f(x)\,dx=f(x_0)c(S).
+\]
+
+\paragraph{证明.} 由于对每个 $x\in S$ 都有 $g(x)\ge0$，因此
+\[
+mg(x)\le f(x)g(x)\le Mg(x)
+\]
+对每个 $x\in S$ 都成立。由定理 14.15，遂有
+\[
+m\int_S g(x)\,dx\le \int_S f(x)g(x)\,dx\le M\int_S g(x)\,dx.
+\]
+如果
+\[
+\int_S g(x)\,dx=0,
+\]
+那么式 (5) 对任意 $\lambda$ 都成立。若
+\[
+\int_S g(x)\,dx>0,
+\]
+则取
+\[
+\lambda=\frac{\int_S f(x)g(x)\,dx}{\int_S g(x)\,dx},
+\]
+便得到
+\[
+m\le \lambda\le M,
+\]
+从而证明了 (5)。
+
+当取 $g(x)=1$ 时，就得到 (6)。
+
+如果进一步假定 $S$ 连通且 $f$ 在 $S$ 上连续，则由定理 4.38，存在一点 $x_0\in S$ 使得 $f(x_0)=\lambda$，于是 (5) 化为 (7)。
+
+利用 (6) 可证明：把被积函数在含量零集上作改动，并不改变积分值。
+
+\paragraph{定理 14.17.} 设 $f\in R$ on Jordan 可测集 $S\subset\mathbb{R}^n$，$T\subset S$ 的 $n$ 维 Jordan 含量为零。令 $g$ 为定义在 $S$ 上且有界的函数，并满足当 $x\in S-T$ 时
+\[
+g(x)=f(x).
+\]
+则 $g\in R$ on $S$，并且
+\[
+\int_S f(x)\,dx=\int_S g(x)\,dx.
+\]
+
+\paragraph{证明.} 令
+\[
+h=f-g.
+\]
+则
+\[
+\int_S h(x)\,dx=\int_T h(x)\,dx+\int_{S-T}h(x)\,dx.
+\]
+但是，由于对每个 $x\in S-T$ 都有 $h(x)=0$，因此
+\[
+\int_{S-T}h(x)\,dx=0.
+\]
+另一方面，由 (6) 可知
+\[
+\int_T h(x)\,dx=0.
+\]
+因此
+\[
+\int_S h(x)\,dx=0,
+\]
+也就是说，
+\[
+\int_S f(x)\,dx=\int_S g(x)\,dx.
+\]
+这就证明了定理。
+
+\paragraph{注记.} 这个定理提示了一种延拓积分定义的方法：即使 $f$ 并未在整个 $S$ 上都有定义，只要它在 $S$ 中除一个含量零子集外有定义且有界，也可以定义
+\[
+\int_S f(x)\,dx=\int_{S-T}f(x)\,dx.
+\]
+本质上这与把 $f$ 在 $T$ 上任意有界延拓到整个 $S$ 再积分是等价的。
+
+\subsection*{习题（第14章）}
+\begin{enumerate}[label=14.\arabic*]
+\item 若 $f_1\in R$ on $[a_1,b_1],\dots,f_n\in R$ on $[a_n,b_n]$，证明
+\[
+\int_S f_1(x_1)\cdots f_n(x_n)\,d(x_1,\dots,x_n)
+=
+\left(\int_{a_1}^{b_1}f_1(x_1)\,dx_1\right)\cdots
+\left(\int_{a_n}^{b_n}f_n(x_n)\,dx_n\right),
+\]
+其中
+\[
+S=[a_1,b_1]\times\cdots\times[a_n,b_n].
+\]
+
+\item 设 $f$ 在紧矩形
+\[
+Q=[a,b]\times[c,d]\subset\mathbb{R}^2
+\]
+上定义且有界。假设对每个固定的 $y\in[c,d]$，$f(x,y)$ 是 $x$ 的增函数；而对每个固定的 $x\in[a,b]$，$f(x,y)$ 是 $y$ 的增函数。证明 $f\in R$ on $Q$。
+
+\item 计算下列二重积分：
+\begin{enumerate}[label=\alph*)]
+\item
+\[
+\iint_Q \sin^2 x\,\sin^2 y\,dx\,dy,
+\qquad Q=[0,\pi]\times[0,\pi].
+\]
+\item
+\[
+\iint_Q |\cos(x+y)|\,dx\,dy,
+\qquad Q=[0,\pi]\times[0,\pi].
+\]
+\item
+\[
+\iint_Q [x+y] \,dx\,dy,
+\qquad Q=[0,2]\times[0,2],
+\]
+其中 $[t]$ 表示不大于 $t$ 的最大整数。
+\end{enumerate}
+
+\item 设 $Q=[0,1]\times[0,1]$，分别求 $\iint_Q f(x,y)\,dx\,dy$：
+\begin{enumerate}[label=\alph*)]
+\item
+\[
+f(x,y)=1-x-y\quad \text{若 }x+y<1,
+\qquad f(x,y)=0\quad \text{否则}.
+\]
+\item
+\[
+f(x,y)=x^2+y^2\quad \text{若 }x^2+y^2\le 1,
+\qquad f(x,y)=0\quad \text{否则}.
+\]
+\item
+\[
+f(x,y)=x+y\quad \text{若 }x^2\le y\le 2x^2,
+\qquad f(x,y)=0\quad \text{否则}.
+\]
+\end{enumerate}
+
+\item 在正方形 $Q=[0,1]\times[0,1]$ 上定义
+\[
+f(x,y)=
+\begin{cases}
+1,&x\text{ 为有理数},\\
+2y,&x\text{ 为无理数}.
+\end{cases}
+\]
+\begin{enumerate}[label=\alph*)]
+\item 证明当 $0\le t\le 1$ 时，$\int_0^t f(x,y)\,dy$ 存在，且
+\[
+\int_0^1\left[\int_0^t f(x,y)\,dy\right]dx=t^2,
+\]
+并且
+\[
+\overline{\int_0^1}\left[\int_0^t f(x,y)\,dy\right]dx=t.
+\]
+由此说明：$\int_0^1\left[\int_0^t f(x,y)\,dy\right]dx$ 存在且等于 1。
+\item 证明
+\[
+\int_0^1\left[\int_0^1 f(x,y)\,dx\right]dy
+\]
+存在，并求其值。
+\item 证明二重积分 $\int_Q f(x,y)\,d(x,y)$ 不存在。
+\end{enumerate}
+
+\item 在正方形 $Q=[0,1]\times[0,1]$ 上定义
+\[
+f(x,y)=
+\begin{cases}
+0,&x,y\text{ 中至少有一个是无理数},\\
+1/n,&y\text{ 为有理数且 }x=m/n,\ m,n\text{ 互素},\ n>0.
+\end{cases}
+\]
+证明
+\[
+\int_0^1 f(x,y)\,dx=\int_0^1\left[\int_0^1 f(x,y)\,dx\right]dy=\int_Q f(x,y)\,d(x,y)=0,
+\]
+但当 $x$ 为有理数时，$\int_0^1 f(x,y)\,dy$ 不存在。
+
+\item 设 $p_k$ 表示第 $k$ 个素数，令
+\[
+S(p_k)=\left\{\left(\frac{n}{p_k},\frac{m}{p_k}\right):n=1,2,\dots,p_k-1,\ m=1,2,\dots,p_k-1\right\},
+\]
+并令
+\[
+S=\bigcup_{k=1}^{\infty}S(p_k),
+\qquad Q=[0,1]\times[0,1].
+\]
+\begin{enumerate}[label=\alph*)]
+\item 证明 $S$ 在 $Q$ 中稠密（即 $\overline S\supset Q$），但任意一条与坐标轴平行的直线至多只含有限多个 $S$ 中的点。
+\item 在 $Q$ 上定义
+\[
+f(x,y)=0\quad ((x,y)\in S),
+\qquad
+f(x,y)=1\quad ((x,y)\in Q-S).
+\]
+证明
+\[
+\int_0^1\left[\int_0^1 f(x,y)\,dx\right]dy=1,
+\qquad
+\int_0^1\left[\int_0^1 f(x,y)\,dy\right]dx=1,
+\]
+但二重积分 $\int_Q f(x,y)\,d(x,y)$ 不存在。
+\end{enumerate}
+
+\item 设 $S\subset\mathbb{R}^n$ 为一个有界集，且其聚点至多只有有限个。证明 $c(S)=0$。
+
+\item 设 $f$ 是定义在区间 $[a,b]$ 上的连续实值函数，$S$ 为其图像
+\[
+S=\{(x,y):y=f(x),\ a\le x\le b\}.
+\]
+证明 $S$ 的二维 Jordan 含量为 0。
+
+\item 设 $\Gamma$ 是 $\mathbb{R}^n$ 中一条可求长曲线。证明 $\Gamma$ 的 $n$ 维 Jordan 含量为 0。
+
+\item 设 $f$ 是定义在 $\mathbb{R}^n$ 中集合 $S$ 上的非负函数。定义其\textbf{纵集}（ordinate set）为 $\mathbb{R}^{n+1}$ 的子集
+\[
+\{(x_1,\dots,x_n,x_{n+1}):(x_1,\dots,x_n)\in S,\ 0\le x_{n+1}\le f(x_1,\dots,x_n)\}.
+\]
+若 $S$ 是 $\mathbb{R}^n$ 中 Jordan 可测区域且 $f$ 在 $S$ 上连续，证明该纵集在 $\mathbb{R}^{n+1}$ 中是 Jordan 可测的，并且其含量等于
+\[
+\int_S f(x_1,\dots,x_n)\,d(x_1,\dots,x_n).
+\]
+分别在 $n=1$ 和 $n=2$ 时给出这个问题的几何解释。
+
+\item 设 $f\in R$ on $S$，并且
+\[
+\int_S f(x)\,dx=0
+\]
+（其中 $S\subset\mathbb{R}^n$）。令
+\[
+A=\{x:x\in S,\ f(x)<0\}
+\]
+并假设 $c(A)=0$。证明存在一个零测集 $B$，使得对每个 $x\in S-B$ 都有 $f(x)=0$。
+
+\item 设 $f\in R$ on $S$，其中 $S$ 是 $\mathbb{R}^n$ 中的一个区域，并且 $f$ 在 $S$ 上连续。证明：$S$ 中存在一个内点 $x_0$，使得
+\[
+\int_S f(x)\,dx=f(x_0)c(S).
+\]
+
+\item 设 $f$ 在矩形 $Q=[a,b]\times[c,d]$ 上连续。对每个内点 $(x_1,x_2)\in Q$，定义
+\[
+F(x_1,x_2)=\int_a^{x_1}\left(\int_c^{x_2}f(x,y)\,dy\right)dx.
+\]
+证明
+\[
+D_{1,2}F(x_1,x_2)=D_{2,1}F(x_1,x_2)=f(x_1,x_2).
+\]
+
+\item 设 $T$ 是平面中的三角区域
+\[
+T=\left\{(x,y):0\le \frac{x}{a}+\frac{y}{b}\le 1\right\},
+\qquad a>0,\ b>0.
+\]
+假设 $f$ 在 $T$ 上有连续的二阶偏导数 $D_{1,2}f$。证明：在线段连接 $(a,0)$ 与 $(0,b)$ 上存在一点 $(x_0,y_0)$，使得
+\[
+\int_T D_{1,2}f(x,y)\,d(x,y)=f(0,0)-f(a,0)-f(0,b)+ab\,f(x_0,y_0).
+\]
+\end{enumerate}
+
+\subsection*{进一步阅读参考文献（第14章）}
+\begin{enumerate}[label=14.\arabic*]
+\item Apostol, T. M., \textit{Calculus, Vol.~2}, 2nd ed. Xerox, Waltham, 1969.
+\item Kestelman, H., \textit{Modern Theories of Integration}. Oxford University Press, 1937.
+\item Rogosinski, W. W., \textit{Volume and Integral}. Wiley, New York, 1952.
+\end{enumerate}
+
+\section{第15章 重勒贝格积分}
+
+\subsection{15.1 引言}
+在第 10 章中，我们已经讨论了定义在 $\mathbb{R}^1$ 的子集上的函数的勒贝格积分。那里所用的方法可以推广，从而建立定义在 $n$ 维空间 $\mathbb{R}^n$ 的子集上的函数的勒贝格积分理论。由此得到的积分称为\textbf{重积分}。当 $n=2$ 时称为二重积分；当 $n=3$ 时称为三重积分。
+
+与一维情形一样，重勒贝格积分是重黎曼积分的推广。它允许更一般的函数作为被积函数，也允许更一般的积分区域，并且不仅适用于有界函数，也适用于无界函数。
+
+其基本定义和主要收敛定理与一维情形完全类似。不过，这里有一个在 $\mathbb{R}^1$ 中没有出现的新特点：在 $\mathbb{R}^n$ 中，一个重积分可以通过连续计算若干一维积分来求值。这个结果称为\textbf{Fubini 定理}，是本章的主要内容之一。
+
+与一维情形一样，我们先对阶梯函数定义积分；再对更大一类函数——上函数（upper functions）——定义积分；最后对更大的一类函数，即勒贝格可积函数，定义积分。由于整个发展与一维情形沿着完全相同的路线进行，我们将省略大多数证明细节。
+
+回顾第 14 章的一些概念。若
+\[
+I=I_1\times\cdots\times I_n
+\]
+是 $\mathbb{R}^n$ 中的有界区间，则其 $n$ 维测度定义为
+\[
+\mu(I)=\mu(I_1)\cdots\mu(I_n),
+\]
+其中 $\mu(I_k)$ 是 $I_k$ 的一维测度或长度。若对每个 $\varepsilon>0$，$T\subset\mathbb{R}^n$ 能由可数个 $n$ 维区间覆盖且这些区间的 $n$ 维测度之和小于 $\varepsilon$，则称 $T$ 是 $n$ 维零测集。若性质 $P$ 在集合 $S\subset\mathbb{R}^n$ 上除一个 $n$ 维零测集外处处成立，则称 $P$ 在 $S$ 上几乎处处成立。例如，若 $\{f_n\}$ 是一列函数，并且除 $S$ 的一个零测子集外对所有 $x\in S$ 都有 $\lim_{n\to\infty}f_n(x)=f(x)$，则称 $f_n\to f$ 在 $S$ 上几乎处处收敛。
+
+如果 $S\subset\mathbb{R}^n$ 的特征函数 $\chi_S$ 可测，则称 $S$ 可测。若进一步 $\chi_S\in L(\mathbb{R}^n)$，则把 $S$ 的 $n$ 维测度定义为
+\[
+\mu(S)=\int_{\mathbb{R}^n}\chi_S.
+\]
+若 $\chi_S$ 可测但不属于 $L(\mathbb{R}^n)$，则定义 $\mu(S)=+\infty$。这样定义的 $\mu$ 称为\textbf{$n$ 维勒贝格测度}。
+
+关于测度的性质，第 10.44--10.47 定理在这里也对 $n$ 维勒贝格测度成立。此外，由 10.19 节的方法，可对 $\mathbb{R}^n$ 的任意子集定义勒贝格积分。
+
+特别要强调的是，勒贝格测度具有\textbf{可数可加性}。若
+\[
+\{A_1,A_2,\dots\}
+\]
+是 $\mathbb{R}^n$ 中一列两两不交的可测集，则并集 $\bigcup_{i=1}^{\infty}A_i$ 也是可测的，并且
+\[
+\mu\left(\bigcup_{i=1}^{\infty}A_i\right)=\sum_{i=1}^{\infty}\mu(A_i).
+\]
+下面的定理表明：$\mathbb{R}^n$ 中每个开集都是可测的。
+
+\paragraph{定理 15.1.} 每个开集 $S\subset\mathbb{R}^n$ 都可以写成一列有界立方体的可数个互不相交并，这些立方体的闭包都包含于 $S$。因此 $S$ 可测。并且若 $S$ 有界，则 $\mu(S)$ 有限。
+
+\paragraph{证明.} 固定一个整数 $m\ge 1$，考虑 $\mathbb{R}^1$ 中所有形如
+\[
+\left[\frac{k}{2^m},\frac{k+1}{2^m}\right]
+\qquad \text{其中 } k=0,\pm1,\pm2,\dots
+\]
+的半开区间。所有这些区间长度都等于 $2^{-m}$，并且它们构成 $\mathbb{R}^1$ 的一个可数个互不相交区间的并。由 $n$ 个这样的区间作笛卡儿积，就得到边长为 $2^{-m}$ 的一个 $n$ 维立方体。记所有这些立方体组成的全体为 $F_m$。于是 $F_m$ 是一个可数个互不相交立方体的族，其并集是 $\mathbb{R}^n$。注意到，$F_{m+1}$ 中的立方体都是由 $F_m$ 中立方体的边平分得到的。因此，如果 $Q_m$ 是 $F_m$ 中一个立方体，且 $Q_{m+1}$ 是 $F_{m+1}$ 中一个立方体，那么要么 $Q_{m+1}\subset Q_m$，要么 $Q_{m+1}$ 与 $Q_m$ 不相交。
+
+现在从每个 $F_m$ 中选出一个子族 $G_m$，方法如下：当 $m=1$ 时，$G_1$ 由 $F_1$ 中所有其闭包包含于 $S$ 的立方体组成；当 $m=2$ 时，$G_2$ 由 $F_2$ 中所有其闭包包含于 $S$，但又不属于 $G_1$ 中任何立方体的立方体组成；当 $m=3$ 时，$G_3$ 由 $F_3$ 中所有其闭包包含于 $S$，但又不属于 $G_1$ 或 $G_2$ 中任何立方体的立方体组成；依此类推。图 15.1 说明了这种构造，其中 $S$ 是 $\mathbb{R}^2$ 中一个开圆盘的四分之一：空白方块在 $G_1$ 中，浅阴影方块在 $G_2$ 中，深阴影方块在 $G_3$ 中。
+
+现在令
+\[
+T=\bigcup_{m=1}^{\infty}\bigcup_{Q\in G_m}Q.
+\]
+也就是说，$T$ 是所有 $G_1,G_2,\dots$ 中立方体的并。我们将证明 $S=T$，而这就证明了定理，因为 $T$ 是可数个互不相交立方体的并，且这些立方体的闭包都包含于 $S$ 中。
+
+显然 $T\subset S$，因为每个 $G_m$ 中的立方体都是 $S$ 的子集。因此只需证明 $S\subset T$。任取一点
+\[
+p=(p_1,\dots,p_n)\in S.
+\]
+由于 $S$ 是开集，存在一个以 $p$ 为中心、边长为 $\delta>0$ 的立方体，它包含在 $S$ 中。取 $m$ 足够大，使得
+\[
+2^{-m}<\delta/2.
+\]
+于是对每个 $i$ 都有
+\[
+p_i-\frac\delta2<p_i-\frac1{2^m}<p_i<p_i+\frac1{2^m}<p_i+\frac\delta2.
+\]
+现在选取整数 $k_i$，使得
+\[
+\frac{k_i}{2^m}<p_i\le \frac{k_i+1}{2^m},
+\]
+并令 $Q$ 为各区间
+\[
+(k_i2^{-m},(k_i+1)2^{-m}]
+\]
+（$i=1,2,\dots,n$）的笛卡儿积。则 $p\in Q$，而且由于每个方向上的边长只有 $2^{-m}$，可知 $Q$ 的闭包包含于那个边长为 $\delta$ 的立方体中，因而也包含于 $S$ 中。于是 $Q\in F_m$。如果 $m$ 是使得这一性质成立的最小整数，那么 $Q\in G_m$，从而 $p\in T$。因此 $S=T$。
+
+关于 $S$ 的可测性及其测度有限性的结论，立即由勒贝格测度的可数可加性得到。
+
+\paragraph{注记.} 若 $S$ 可测，则 $\mathbb{R}^n-S$ 也可测，因为
+\[
+\chi_{\mathbb{R}^n-S}=1-\chi_S.
+\]
+因此 $\mathbb{R}^n$ 中每个闭集也都是可测的。
+
+\subsection{15.2 阶梯函数及其积分}
+设 $I$ 是 $\mathbb{R}^n$ 中一个紧区间，记为
+\[
+I=I_1\times\cdots\times I_n,
+\]
+其中每个 $I_k$ 都是 $\mathbb{R}^1$ 中的紧子区间。若 $P_k$ 是 $I_k$ 的一个划分，则笛卡儿积
+\[
+P=P_1\times\cdots\times P_n
+\]
+称为 $I$ 的一个划分。若 $P_k$ 将 $I_k$ 分成 $m_k$ 个一维子区间，则 $P$ 把 $I$ 分解为
+\[
+m=m_1\cdots m_n
+\]
+个 $n$ 维子区间，记作 $J_1,\dots,J_m$。
+
+如果函数 $s$ 定义在 $I$ 上，并且存在某个划分 $P$，使得 $s$ 在每个子区间内部恒为常数，即
+\[
+s(x)=c_k\qquad (x\in J_k),
+\]
+则称 $s$ 是一个\textbf{阶梯函数}。其积分定义为
+\[
+\int_I s=\sum_{k=1}^m c_k\mu(J_k). \tag{1}
+\]
+
+现在设 $G$ 是 $\mathbb{R}^n$ 中一般的 $n$ 维区间，不要求紧。若存在一个紧 $n$ 维子区间 $I\subset G$，使得 $s$ 在 $I$ 上为阶梯函数且在 $G-I$ 上恒为 0，则称 $s$ 是 $G$ 上的一个阶梯函数。此时定义
+\[
+\int_G s=\int_I s,
+\]
+其中右端按 (1) 定义。与一维情形一样，这个积分与所取的 $I$ 无关。
+
+\subsection{15.3 上函数与勒贝格可积函数}
+上函数与勒贝格可积函数的定义，与一维情形完全一样。
+
+定义在 $\mathbb{R}^n$ 某个区间 $I$ 上的实值函数 $f$ 称为 $I$ 上的\textbf{上函数}，记作 $f\in U(I)$，如果存在一列递增的阶梯函数 $\{s_n\}$ 使得：
+\begin{enumerate}[label=\alph*)]
+\item $s_n\to f$ 在 $I$ 上几乎处处成立；
+\item 极限
+\[
+\lim_{n\to\infty}\int_I s_n
+\]
+存在。
+\end{enumerate}
+称数列 $\{s_n\}$ \textbf{生成} $f$。于是定义 $f$ 在 $I$ 上的积分为
+\[
+\int_I f=\lim_{n\to\infty}\int_I s_n. \tag{2}
+\]
+
+记 $L(I)$ 为一切形如 $f=u-v$ 的函数组成的集合，其中 $u\in U(I)$，$v\in U(I)$。每个 $f\in L(I)$ 称为 $I$ 上\textbf{勒贝格可积}的，其积分定义为
+\[
+\int_I f=\int_I u-\int_I v.
+\]
+
+由于这些定义与一维情形完全平行，因此由它们推出的大多数定理在这里仍然成立。特别地，第 10.5、10.6、10.7、10.9、10.10、10.11、10.13、10.14、10.16、10.17(a) 与 (c)、10.18、10.19 等定理都对重勒贝格积分仍然有效。定理 10.17(b) 需要作如下修改：若 $f\in L(I)$ 且 $g(x)=f(x/c)$，其中 $c>0$，则 $g\in L(cI)$，且
+\[
+\int_{cI}g=c^n\int_I f.
+\]
+换言之，将积分区间按正比例因子 $c$ 放大，会使积分乘以 $c^n$，这里 $n$ 是空间维数。
+
+Levi 收敛定理（第 10.22 通过 10.26 定理）以及勒贝格支配收敛定理（第 10.27 定理）及其推论（10.28、10.29、10.30）也都适用于重积分。
+
+\paragraph{记号.} 记号
+\[
+\int_I f(x)\,dx
+\qquad \text{或}\qquad
+\int_I f(x_1,\dots,x_n)\,d(x_1,\dots,x_n)
+\]
+都可用于表示 $\int_I f$。也常写成
+\[
+\int_I f(x_1,\dots,x_n)\,dx_1\cdots dx_n.
+\]
+二重积分有时写成两个积分号，三重积分写成三个积分号：
+\[
+\iint_I f(x,y)\,dx\,dy,
+\qquad
+\iiint_I f(x,y,z)\,dx\,dy\,dz.
+\]
+
+\subsection{15.4 $\mathbb{R}^n$ 中的可测函数与可测集}
+如果实值函数 $f$ 定义在 $\mathbb{R}^n$ 中某个区间 $I$ 上，并且存在一列定义在 $I$ 上的阶梯函数 $\{s_n\}$，使得
+\[
+\lim_{n\to\infty}s_n(x)=f(x)
+\qquad \text{a.e. on } I,
+\]
+则称 $f$ 在 $I$ 上\textbf{可测}，记作 $f\in M(I)$。
+
+第 10.35、10.36、10.37 定理中关于可测函数的性质，在这个更一般的情形下仍然成立。
+
+集合 $S\subset\mathbb{R}^n$ 称为可测的，如果其特征函数 $\chi_S$ 是可测函数。若进一步 $\chi_S\in L(\mathbb{R}^n)$，则 $S$ 的 $n$ 维测度定义为
+\[
+\mu(S)=\int_{\mathbb{R}^n}\chi_S.
+\]
+若 $\chi_S$ 可测但不属于 $L(\mathbb{R}^n)$，则定义 $\mu(S)=+\infty$。由此定义的 $\mu$ 称为 $n$ 维勒贝格测度。
+
+关于测度的性质（第 10.44 至 10.47 定理）在这里也同样适用于 $n$ 维勒贝格测度。此外，利用 10.19 节的方法，可以把勒贝格积分定义到 $\mathbb{R}^n$ 的任意子集上。
+
+特别地，我们强调勒贝格测度的可数可加性：若
+\[
+\{A_1,A_2,\dots\}
+\]
+是 $\mathbb{R}^n$ 中一列可数个两两不交的可测集，则并集 $\bigcup_{i=1}^{\infty}A_i$ 可测，且
+\[
+\mu\left(\bigcup_{i=1}^{\infty}A_i\right)=\sum_{i=1}^{\infty}\mu(A_i).
+\]
+
+下面的定理说明：$\mathbb{R}^n$ 的每个开子集都是可测的。
+
+\subsection{15.5 阶梯函数的二重积分的 Fubini 约化定理}
+到目前为止，$\mathbb{R}^n$ 中的勒贝格理论与一维情形完全平行。当我们讨论用迭代的一维积分计算 $\mathbb{R}^n$ 中的重积分时，就需要新的思想。为了更好地理解所需内容，我们先考虑二维情形。
+
+回忆多重黎曼积分的相应结果。若
+\[
+I=[a,b]\times[c,d]
+\]
+是 $\mathbb{R}^2$ 中的紧区间，且 $f$ 在 $I$ 上黎曼可积，则有约化公式
+\[
+\int_I f(x,y)\,d(x,y)=\int_c^d\left[\int_a^b f(x,y)\,dx\right]dy. \tag{3}
+\]
+还有一个对应公式，把下积分 $\underline{\int_a^b}$ 替换成上积分 $\overline{\int_a^b}$；交换积分次序后，也有类似的两个公式。之所以需要上下积分，是因为仅有黎曼可积这一假设，不足以保证一维黎曼积分 $\int_a^b f(x,y)\,dx$ 一定存在。这种困难在勒贝格理论中不会出现。针对二重勒贝格积分，Fubini 定理给出如下约化公式：
+\[
+\int_I f(x,y)\,d(x,y)=\int_c^d\left[\int_a^b f(x,y)\,dx\right]dy
+=\int_a^b\left[\int_c^d f(x,y)\,dy\right]dx,
+\]
+只要假设 $f$ 在 $I$ 上勒贝格可积即可。我们将证明：这里的内层积分总是作为勒贝格积分存在。这再次说明勒贝格理论如何克服黎曼理论中的固有困难。
+
+本节先对阶梯函数证明 Fubini 定理；下一节再把它推广到任意勒贝格可积函数。
+
+\paragraph{定理 15.2（阶梯函数的 Fubini 定理）.} 设 $s$ 是 $\mathbb{R}^2$ 上的阶梯函数。则对每个固定的 $y\in\mathbb{R}^1$，积分 $\int_{\mathbb{R}^1}s(x,y)\,dx$ 存在，且作为 $y$ 的函数，它在 $\mathbb{R}^1$ 上是勒贝格可积的。并且
+\[
+\iint_{\mathbb{R}^2}s(x,y)\,d(x,y)=\int_{\mathbb{R}^1}\left[\int_{\mathbb{R}^1}s(x,y)\,dx\right]dy. \tag{4}
+\]
+类似地，对每个固定的 $x\in\mathbb{R}^1$，积分 $\int_{\mathbb{R}^1}s(x,y)\,dy$ 存在，且作为 $x$ 的函数，它在 $\mathbb{R}^1$ 上勒贝格可积。并且
+\[
+\iint_{\mathbb{R}^2}s(x,y)\,d(x,y)=\int_{\mathbb{R}^1}\left[\int_{\mathbb{R}^1}s(x,y)\,dy\right]dx. \tag{5}
+\]
+
+\paragraph{证明.} 取一个紧矩形
+\[
+I=[a,b]\times[c,d],
+\]
+使得 $s$ 在 $I$ 上是阶梯函数，并且当 $(x,y)\in\mathbb{R}^2-I$ 时有 $s(x,y)=0$。设 $I$ 的某个划分把它分成 $mn$ 个小矩形
+\[
+I_{ij}=[x_{i-1},x_i]\times[y_{j-1},y_j],
+\]
+并且在每个 $I_{ij}$ 的内部，$s$ 取常值 $c_{ij}$，也就是说，
+\[
+s(x,y)=c_{ij}\qquad \text{当 }(x,y)\in \operatorname{int} I_{ij}.
+\]
+于是
+\[
+\iint_{I_{ij}} s(x,y)\,d(x,y)=c_{ij}(x_i-x_{i-1})(y_j-y_{j-1})
+=\int_{y_{j-1}}^{y_j}\left[\int_{x_{i-1}}^{x_i}s(x,y)\,dx\right]dy.
+\]
+对所有 $i,j$ 求和，得到
+\[
+\iint_I s(x,y)\,d(x,y)=\int_c^d\left[\int_a^b s(x,y)\,dx\right]dy.
+\]
+由于 $s$ 在 $I$ 外恒等于 0，这就证明了 (4)；而完全类似的论证也给出 (5)。
+
+\subsection{15.6 零测集的一些性质}
+\paragraph{定理 15.3.} 设 $S\subset\mathbb{R}^n$。则 $S$ 是 $n$ 维零测集，当且仅当存在一列可数个 $n$ 维区间 $\{J_1,J_2,\dots\}$，其 $n$ 维测度之和有限，并且 $S$ 中每一点都属于无穷多个 $J_k$。
+
+\paragraph{证明.} 先假设 $S$ 的 $n$ 维测度为 0。则对每个整数 $m\ge 1$，$S$ 都可由可数个 $n$ 维区间
+\[
+I_{m,1},I_{m,2},\dots
+\]
+所覆盖，并且这些区间的 $n$ 维测度之和小于 $2^{-m}$。令 $A$ 为当 $m=1,2,\dots$ 且 $k=1,2,\dots$ 时所有这些区间 $I_{m,k}$ 的全体，则 $A$ 是一个可数集，它覆盖 $S$，并且所有这些区间的测度之和满足
+\[
+\sum_{m=1}^{\infty}2^{-m}=1.
+\]
+此外，若 $a\in S$，则对每个 $m$，都存在某个 $k$ 使得 $a\in I_{m,k}$。因此，如果把 $A$ 重新记作
+\[
+A=\{J_1,J_2,\dots\},
+\]
+我们就看到：每个点 $a\in S$ 都属于无穷多个 $J_k$。
+
+反过来，设存在一列可数个 $n$ 维区间 $\{J_1,J_2,\dots\}$，使得级数
+\[
+\sum_{k=1}^{\infty}\mu(J_k)
+\]
+收敛，并且 $S$ 中每个点都属于无穷多个 $J_k$。任给 $\varepsilon>0$，由于该级数收敛，存在整数 $N$，使得
+\[
+\sum_{k=N}^{\infty}\mu(J_k)<\varepsilon.
+\]
+又因为 $S$ 中每一点都属于无穷多个 $J_k$，所以它必属于集合
+\[
+\bigcup_{k=N}^{\infty}J_k.
+\]
+因此
+\[
+S\subset \bigcup_{k=N}^{\infty}J_k.
+\]
+这就说明 $S$ 可以由可数个区间覆盖，并且这些区间测度之和小于 $\varepsilon$，故 $S$ 的 $n$ 维测度为 0。
+
+\paragraph{定义 15.4.} 若 $S\subset\mathbb{R}^2$，则定义其水平截面与垂直截面投影为
+\[
+S_y=\{x:x\in\mathbb{R}^1\text{ 且 }(x,y)\in S\},
+\qquad
+S^x=\{y:y\in\mathbb{R}^1\text{ 且 }(x,y)\in S\}.
+\]
+图 15.2 给出了示意。几何上，$S_y$ 是集合 $S$ 的一条水平截面投影到 $x$ 轴上的结果；而 $S^x$ 是一条竖直截面投影到 $y$ 轴上的结果。
+
+\paragraph{定理 15.5.} 若 $S\subset\mathbb{R}^2$ 且其二维测度为零，则对几乎所有 $y\in\mathbb{R}^1$，$S_y$ 的一维测度为零；对几乎所有 $x\in\mathbb{R}^1$，$S^x$ 的一维测度也为零。
+
+\paragraph{证明.} 我们只证明：对几乎所有 $y\in\mathbb{R}^1$，集合 $S_y$ 的一维测度为 0。该证明要用到定理 15.3。
+
+因为 $S$ 的二维测度为 0，由定理 15.3，存在一列矩形 $\{I_k\}$，使得级数
+\[
+\sum_{k=1}^{\infty}\mu(I_k)
+\]
+收敛，并且 $S$ 中每个点 $(x,y)$ 都属于无穷多个 $I_k$。把每个矩形写成
+\[
+I_k=X_k\times Y_k,
+\]
+其中 $X_k,Y_k$ 都是 $\mathbb{R}^1$ 中的区间。于是
+\[
+\mu(I_k)=\mu(X_k)\mu(Y_k)=\mu(X_k)\int_{\mathbb{R}^1}\chi_{Y_k}(y)\,dy=
+\int_{\mathbb{R}^1}\mu(X_k)\chi_{Y_k}(y)\,dy,
+\]
+其中 $\chi_{Y_k}$ 是区间 $Y_k$ 的特征函数。令
+\[
+g_k(y)=\mu(X_k)\chi_{Y_k}(y).
+\]
+于是由上式可知，级数
+\[
+\sum_{k=1}^{\infty}\int_{\mathbb{R}^1}g_k(y)\,dy
+\]
+收敛。
+
+现在，$\{g_k\}$ 是定义在 $\mathbb{R}^1$ 上的一列非负函数，并且级数 $\sum_{k=1}^{\infty}\int_{\mathbb{R}^1}g_k$ 收敛。因此由 Levi 定理（定理 10.25），级数
+\[
+\sum_{k=1}^{\infty}g_k(y)
+\]
+在 $\mathbb{R}^1$ 上几乎处处收敛。换句话说，存在一个一维测度为 0 的集合 $T\subset\mathbb{R}^1$，使得当 $y\in\mathbb{R}^1-T$ 时，级数
+\[
+\sum_{k=1}^{\infty}\mu(X_k)\chi_{Y_k}(y)
+\]
+收敛。固定这样的一个 $y$，考虑集合 $S_y$。我们将证明 $S_y$ 的一维测度为 0。
+
+若 $S_y$ 为空，则结论显然。否则令
+\[
+A(y)=\{X_k:y\in Y_k,\ k=1,2,\dots\}.
+\]
+于是 $A(y)$ 是一列一维区间，我们把它重新编号为 $\{J_1,J_2,\dots\}$。这些区间的长度之和恰好就是前面那个收敛级数的值，所以是收敛的。若 $x\in S_y$，则 $(x,y)\in S$，因此 $(x,y)$ 属于无穷多个矩形 $I_k=X_k\times Y_k$，于是对无穷多个 $k$ 都有 $x\in X_k$ 且 $y\in Y_k$。这说明 $x$ 属于无穷多个 $J_k$。于是由一维情形的定理 15.3 可知 $S_y$ 的一维测度为 0。
+
+因此，对所有 $y\in\mathbb{R}^1-T$，$S_y$ 的一维测度都为 0；也就是说，对几乎所有 $y\in\mathbb{R}^1$，$S_y$ 的一维测度为 0。对 $S^x$ 的结论可用完全类似的方法得到。
+
+\subsection{15.7 二重积分的 Fubini 约化定理}
+\paragraph{定理 15.6.} 设 $f$ 在 $\mathbb{R}^2$ 上勒贝格可积，则：
+\begin{enumerate}[label=\alph*)]
+\item 存在一维零测集 $T\subset\mathbb{R}^1$，使得对每个 $y\in\mathbb{R}^1-T$，勒贝格积分 $\int_{\mathbb{R}^1}f(x,y)\,dx$ 存在。
+\item 由下式定义在 $\mathbb{R}^1$ 上的函数 $G$：
+\[
+G(y)=
+\begin{cases}
+\displaystyle\int_{\mathbb{R}^1}f(x,y)\,dx,& y\in\mathbb{R}^1-T,\\
+0,& y\in T,
+\end{cases}
+\]
+属于 $L(\mathbb{R}^1)$。
+\item
+\[
+\iint_{\mathbb{R}^2}f=\int_{\mathbb{R}^1}G(y)\,dy,
+\]
+即
+\[
+\iint_{\mathbb{R}^2}f(x,y)\,d(x,y)
+=
+\int_{\mathbb{R}^1}\left[\int_{\mathbb{R}^1}f(x,y)\,dx\right]dy.
+\]
+\end{enumerate}
+对应地，也有
+\[
+\iint_{\mathbb{R}^2}f(x,y)\,d(x,y)
+=
+\int_{\mathbb{R}^1}\left[\int_{\mathbb{R}^1}f(x,y)\,dy\right]dx.
+\]
+
+\paragraph{证明.} 这个定理对阶梯函数已经证明过。下面先对上函数证明它。
+
+设 $f\in U(\mathbb{R}^2)$。则存在一列递增的阶梯函数 $\{s_n\}$，使得对除去一个二维零测集 $S$ 外的所有 $(x,y)\in\mathbb{R}^2$，都有
+\[
+s_n(x,y)\to f(x,y),
+\]
+并且
+\[
+\lim_{n\to\infty}\iint_{\mathbb{R}^2}s_n(x,y)\,d(x,y)=\iint_{\mathbb{R}^2}f(x,y)\,d(x,y).
+\]
+对每个实数 $y$，令
+\[
+t_n(y)=\int_{\mathbb{R}^1}s_n(x,y)\,dx.
+\]
+这个积分对每个 $y$ 都存在，并且 $t_n$ 是 $\mathbb{R}^1$ 上的可积函数。此外，由定理 15.2 可知
+\[
+\int_{\mathbb{R}^1}t_n(y)\,dy=
+\int_{\mathbb{R}^1}\left[\int_{\mathbb{R}^1}s_n(x,y)\,dx\right]dy
+=
+\iint_{\mathbb{R}^2}s_n(x,y)\,d(x,y)
+\le
+\iint_{\mathbb{R}^2}f(x,y)\,d(x,y).
+\]
+由于 $s_n$ 递增，所以 $t_n$ 也递增。因此，由 Levi 定理（定理 10.24），极限
+\[
+\lim_{n\to\infty}\int_{\mathbb{R}^1}t_n(y)\,dy
+\]
+存在。于是仍由 Levi 定理可知，存在一个函数 $t\in L(\mathbb{R}^1)$，使得对除去一个一维零测集 $T_1$ 外的所有 $y\in\mathbb{R}^1$，都有
+\[
+t_n(y)\to t(y),
+\]
+并且
+\[
+\int_{\mathbb{R}^1}t(y)\,dy=
+\lim_{n\to\infty}\int_{\mathbb{R}^1}t_n(y)\,dy.
+\]
+
+另一方面，由定理 15.5，对除去一个一维零测集 $T_2$ 外的所有 $y\in\mathbb{R}^1$，集合
+\[
+S_y=\{x:(x,y)\in S\}
+\]
+的一维测度为 0。于是若 $y\in\mathbb{R}^1-(T_1\cup T_2)$，则对除去一个一维零测集外的所有 $x\in\mathbb{R}^1$，都有
+\[
+s_n(x,y)\to f(x,y),
+\]
+并且因为 $s_n$ 关于 $n$ 递增，可由一维的 Levi 定理推出
+\[
+\int_{\mathbb{R}^1}f(x,y)\,dx
+\]
+存在，且
+\[
+\int_{\mathbb{R}^1}f(x,y)\,dx=
+\lim_{n\to\infty}\int_{\mathbb{R}^1}s_n(x,y)\,dx=
+\lim_{n\to\infty}t_n(y)=t(y).
+\]
+这就证明了 (a)。
+
+由于 $t\in L(\mathbb{R}^1)$，上式同时说明了 (b)。最后，
+\[
+\iint_{\mathbb{R}^2}f(x,y)\,d(x,y)
+=
+\lim_{n\to\infty}\iint_{\mathbb{R}^2}s_n(x,y)\,d(x,y)
+=
+\lim_{n\to\infty}\int_{\mathbb{R}^1}t_n(y)\,dy
+=
+\int_{\mathbb{R}^1}t(y)\,dy
+=
+\int_{\mathbb{R}^1}\left[\int_{\mathbb{R}^1}f(x,y)\,dx\right]dy,
+\]
+从而得到 (c)。
+
+若 $f$ 是一般的勒贝格可积函数，则可写成
+\[
+f=u-v,
+\qquad u\in U(\mathbb{R}^2),\ v\in U(\mathbb{R}^2),
+\]
+并对 $u$、$v$ 分别应用刚才得到的结论，相减即可得出定理。
+
+\paragraph{推论（定理 15.7）.} 若 $f$ 在紧矩形
+\[
+I=[a,b]\times[c,d]
+\]
+上定义且有界，并且在 $I$ 上几乎处处连续，则 $f\in L(I)$，并且
+\[
+\iint_I f(x,y)\,d(x,y)
+=
+\int_c^d\left[\int_a^b f(x,y)\,dx\right]dy
+=
+\int_a^b\left[\int_c^d f(x,y)\,dy\right]dx.
+\]
+\paragraph{注记.} 对几乎所有 $y\in[c,d]$，一维积分 $\int_a^b f(x,y)\,dx$ 作为\textbf{勒贝格积分}存在；它不必作为黎曼积分存在。对 $\int_c^d f(x,y)\,dy$ 也有类似说明。在黎曼理论中，内层积分常常必须改写成上积分或下积分（见定理 14.6(v)）。
+
+对高维积分，也有 Fubini 定理的推广。若 $f$ 在 $\mathbb{R}^{m+k}$ 上勒贝格可积，则有类似于定理 15.6 的结论：
+\[
+\int_{\mathbb{R}^{m+k}}f
+=
+\int_{\mathbb{R}^k}\left[\int_{\mathbb{R}^m}f(x,y)\,dx\right]dy
+=
+\int_{\mathbb{R}^m}\left[\int_{\mathbb{R}^k}f(x,y)\,dy\right]dx.
+\]
+这里把 $\mathbb{R}^{m+k}$ 中的点记成 $(x,y)$，其中 $x\in\mathbb{R}^m$，$y\in\mathbb{R}^k$。证明可模仿二维情形，这里不再展开。
+
+\subsection{15.8 Tonelli--Hobson 可积性判别法}
+怎样判断 $\mathbb{R}^2$ 上的函数何时勒贝格可积？下一个定理给出一个有用的充分条件，它的证明要用到 Fubini 定理。
+
+\paragraph{定理 15.8.} 设 $f$ 在 $\mathbb{R}^2$ 上可测，并且下列两个迭代积分中至少有一个存在：
+\[
+\int_{\mathbb{R}^1}\left[\int_{\mathbb{R}^1}|f(x,y)|\,dx\right]dy,
+\qquad \text{或} \qquad
+\int_{\mathbb{R}^1}\left[\int_{\mathbb{R}^1}|f(x,y)|\,dy\right]dx.
+\]
+则：
+\begin{enumerate}[label=\alph*)]
+\item $f\in L(\mathbb{R}^2)$；
+\item
+\[
+\iint_{\mathbb{R}^2}f
+=
+\int_{\mathbb{R}^1}\left[\int_{\mathbb{R}^1}f(x,y)\,dx\right]dy
+=
+\int_{\mathbb{R}^1}\left[\int_{\mathbb{R}^1}f(x,y)\,dy\right]dx.
+\]
+\end{enumerate}
+
+\paragraph{证明.} 这里只证明前一个迭代积分存在的情形。设
+\[
+s_n(x,y)=
+\begin{cases}
+n,& |x|\le n\text{ 且 }|y|\le n,\\
+0,& \text{其它情形}.
+\end{cases}
+\]
+再定义
+\[
+f_n(x,y)=\min\{s_n(x,y),|f(x,y)|\}.
+\]
+由于 $s_n$ 与 $|f|$ 都可测，所以 $f_n$ 也是可测函数，并且
+\[
+0\le f_n(x,y)\le s_n(x,y).
+\]
+于是 $f_n$ 被某个勒贝格可积函数所支配，因此 $f_n\in L(\mathbb{R}^2)$。由 Fubini 定理，
+\[
+\iint_{\mathbb{R}^2}f_n(x,y)
+=
+\int_{\mathbb{R}^1}\left[\int_{\mathbb{R}^1}f_n(x,y)\,dx\right]dy
+\le
+\int_{\mathbb{R}^1}\left[\int_{\mathbb{R}^1}|f(x,y)|\,dx\right]dy.
+\]
+因为 $\{f_n\}$ 是递增序列，这说明极限
+\[
+\lim_{n\to\infty}\iint_{\mathbb{R}^2}f_n
+\]
+存在。于是由二维 Levi 定理，$\{f_n\}$ 在 $\mathbb{R}^2$ 上几乎处处收敛到一个属于 $L(\mathbb{R}^2)$ 的极限函数。但当 $n\to\infty$ 时，显然
+\[
+f_n(x,y)\to |f(x,y)|
+\qquad \text{a.e. on }\mathbb{R}^2,
+\]
+因此
+\[
+|f|\in L(\mathbb{R}^2).
+\]
+既然 $f$ 可测，就推出
+\[
+f\in L(\mathbb{R}^2).
+\]
+这就证明了 (a)。
+
+(b) 由 (a) 再应用 Fubini 定理立刻得到。若另一个迭代积分存在，证明完全类似。
+
+\subsection{15.9 坐标变换}
+重积分理论中最重要的结果之一，是变量替换公式。它是下面一维公式的推广：
+\[
+\int_{g(c)}^{g(d)}f(x)\,dx=\int_c^d f[g(t)]g'(t)\,dt,
+\]
+该公式已在定理 7.36 中对黎曼积分证明过，前提是 $g$ 在区间 $T=[c,d]$ 上有连续导数 $g'$，且 $f$ 在像集 $g(T)$ 上连续。
+
+先看特殊情形：若 $g'$ 在 $T$ 上处处不为零（因而符号恒定），且 $g'$ 为正，则 $g$ 递增，于是 $g(c)<g(d)$，$g(T)=[g(c),g(d)]$，公式写成
+\[
+\int_{g(T)}f(x)\,dx=\int_T f[g(t)]g'(t)\,dt.
+\]
+若 $g'$ 为负，则 $g(T)=[g(d),g(c)]$，公式变为
+\[
+\int_{g(T)}f(x)\,dx=-\int_T f[g(t)]g'(t)\,dt.
+\]
+因此两种情形可统一写成
+\[
+\int_{g(T)}f(x)\,dx=\int_T f[g(t)]|g'(t)|\,dt. \tag{11}
+\]
+即使 $c>d$，公式 (11) 也成立；而且正是这种形式适于推广到重积分。把变量变换的函数由实值函数替换为向量值函数，就得到下述定义。
+
+\paragraph{定义 15.5.} 设 $T$ 是 $\mathbb{R}^n$ 中一个开集。若向量值函数 $g:T\to\mathbb{R}^n$ 满足下列三个条件，则称 $g$ 是 $T$ 上的一个\textbf{坐标变换}：
+\begin{enumerate}[label=\alph*)]
+\item $g\in C^1$ on $T$；
+\item $g$ 在 $T$ 上一一对应；
+\item 对所有 $t\in T$，Jacobi 行列式
+\[
+J_g(t)=\det Dg(t)\ne 0.
+\]
+\end{enumerate}
+
+\paragraph{注记.} 坐标变换有时也称为\textbf{微分同胚}（diffeomorphism）。
+
+性质 (a) 表明 $g$ 在 $T$ 上连续可微。由定理 13.4 知，一个连续可微函数在每个 Jacobi 行列式不为零的点附近都局部一一对应。性质 (b) 要求 $g$ 在整个 $T$ 上全局一一对应，因此其逆映射 $g^{-1}$ 在像集 $g(T)$ 上有定义且也是一一对应。由 (a) 与 (c) 还可推出 $g$ 是开映射（见定理 13.5），并且 $g^{-1}$ 在 $g(T)$ 上也连续可微（见定理 13.6）。
+
+关于坐标变换的进一步性质，可由 Jacobi 行列式的如下乘法性质推出。
+
+\paragraph{定理 15.10（Jacobi 行列式的乘法定理）.} 设 $g$ 在 $\mathbb{R}^n$ 的开集 $T$ 上可微，$h$ 在像集 $g(T)$ 上可微。则复合函数 $k=h\circ g$ 在 $T$ 上可微，并且对每个 $t\in T$ 有
+\[
+J_k(t)=J_h[g(t)]J_g(t). \tag{12}
+\]
+
+\paragraph{证明.} 由链式法则（定理 12.7）知 $k$ 在 $T$ 上可微；矩阵形式的链式法则给出
+\[
+Dk(t)=Dh[g(t)]Dg(t). \tag{13}
+\]
+由行列式理论知 $\det(AB)=\det A\det B$，因此由 (13) 立刻得到 (12)。
+
+上述定理表明：若 $g$ 是 $T$ 上的一个坐标变换，而 $h$ 是 $g(T)$ 上的一个坐标变换，则复合映射 $k=h\circ g$ 也是 $T$ 上的坐标变换。特别地，若 $h=g^{-1}$，则
+\[
+k(t)=t\quad (t\in T),
+\qquad J_k(t)=1,
+\]
+故
+\[
+J_{g^{-1}}(x)J_g(t)=1,
+\]
+于是 $g^{-1}$ 是 $g(T)$ 上的坐标变换。因此，坐标变换 $g$ 及其逆映射 $g^{-1}$ 在 $T$ 的开子集与 $g(T)$ 的开子集之间建立一一对应；在 $T$ 的紧子集与 $g(T)$ 的紧子集之间也建立一一对应。下面给出几个常见例子。
+
+\paragraph{例 1：$\mathbb{R}^2$ 中的极坐标.} 取
+\[
+T=\{(t_1,t_2):t_1>0,\ 0<t_2<2\pi\},
+\]
+令 $g=(g_1,g_2)$，其中
+\[
+g_1(t)=t_1\cos t_2,
+\qquad
+ g_2(t)=t_1\sin t_2.
+\]
+习惯上把 $t$ 的分量记作 $(r,\theta)$ 而不是 $(t_1,t_2)$。则坐标变换 $g$ 将 $(r,\theta)$ 映为
+\[
+x=r\cos\theta,
+\qquad y=r\sin\theta.
+\]
+其像集为
+\[
+\mathbb{R}^2-\{(x,0):x\ge 0\},
+\]
+Jacobi 行列式为
+\[
+J_g(t)=
+\begin{vmatrix}
+\cos\theta & \sin\theta\\
+-r\sin\theta & r\cos\theta
+\end{vmatrix}=r.
+\]
+
+\paragraph{例 2：$\mathbb{R}^3$ 中的柱坐标.} 记 $t=(r,\theta,z)$，取
+\[
+T=\{(r,\theta,z):r>0,\ 0<\theta<2\pi,\ -\infty<z<+\infty\}.
+\]
+坐标变换 $g$ 把 $(r,\theta,z)$ 映到点 $(x,y,z)$，其中
+\[
+x=r\cos\theta,
+\qquad y=r\sin\theta,
+\qquad z=z.
+\]
+其像集为
+\[
+\mathbb{R}^3-\{(x,0,0):x\ge 0\},
+\]
+Jacobi 行列式为
+\[
+J_g(t)=
+\begin{vmatrix}
+\cos\theta & \sin\theta & 0\\
+-r\sin\theta & r\cos\theta & 0\\
+0 & 0 & 1
+\end{vmatrix}=r.
+\]
+
+\paragraph{例 3：$\mathbb{R}^3$ 中的球坐标.} 记 $t=(\rho,\theta,\varphi)$，取
+\[
+T=\{(\rho,\theta,\varphi):\rho>0,\ 0<\theta<2\pi,\ 0<\varphi<\pi\}.
+\]
+则坐标变换把 $(\rho,\theta,\varphi)$ 映为 $(x,y,z)$，其中
+\[
+x=\rho\cos\theta\sin\varphi,
+\qquad y=\rho\sin\theta\sin\varphi,
+\qquad z=\rho\cos\varphi.
+\]
+其像集为
+\[
+\mathbb{R}^3-\bigl(\{(x,0,0):x\ge 0\}\cup\{(0,0,z):z\in\mathbb{R}\}\bigr),
+\]
+Jacobi 行列式为
+\[
+J_g(t)=
+\begin{vmatrix}
+\cos\theta\sin\varphi & \sin\theta\sin\varphi & \cos\varphi\\
+-\rho\sin\theta\sin\varphi & \rho\cos\theta\sin\varphi & 0\\
+\rho\cos\theta\cos\varphi & \rho\sin\theta\cos\varphi & -\rho\sin\varphi
+\end{vmatrix}
+=-\rho^2\sin\varphi.
+\]
+
+\paragraph{例 4：$\mathbb{R}^n$ 中的线性变换.} 设 $g:\mathbb{R}^n\to\mathbb{R}^n$ 是由矩阵 $(a_{ij})=m(g)$ 表示的线性变换，即
+\[
+g(t)=\left(\sum_{j=1}^n a_{1j}t_j,\dots,\sum_{j=1}^n a_{nj}t_j\right).
+\]
+于是 $g=(g_1,\dots,g_n)$，其中
+\[
+g_i(t)=\sum_{j=1}^n a_{ij}t_j,
+\]
+而 Jacobi 矩阵为
+\[
+Dg(t)=(D_jg_i(t))=(a_{ij}).
+\]
+因此 Jacobi 行列式 $J_g(t)$ 为常数，等于矩阵 $(a_{ij})$ 的行列式。我们也将其记为 $\det g=\det(a_{ij})$。
+
+一个在线性空间 $\mathbb{R}^n$ 上一一对应的线性变换 $g$ 称为\textbf{非奇异}（nonsingular）的。下面列出关于从 $\mathbb{R}^n$ 到 $\mathbb{R}^n$ 的非奇异线性变换的一些基本事实。
+
+线性变换 $g$ 非奇异，当且仅当它的矩阵 $A=m(g)$ 有逆矩阵 $A^{-1}$，满足
+\[
+AA^{-1}=I,
+\]
+其中 $I$ 是恒等矩阵（相应的线性变换也记作 $I$），此时矩阵 $A$ 也称非奇异。$n\times n$ 矩阵 $A$ 非奇异当且仅当 $\det A\ne 0$。因此，线性函数 $g$ 是坐标变换，当且仅当 $\det g\ne 0$。
+
+每个非奇异线性变换都可以表示为三类特殊非奇异变换（称为\textbf{初等变换}）的复合，记作 a、b、c 三型：
+\begin{itemize}
+\item \textbf{a 型：}
+\[
+g_a(t_1,\dots,t_k,\dots,t_n)=(t_1,\dots,\lambda t_k,\dots,t_n),\qquad \lambda\ne 0.
+\]
+即把第 $k$ 个分量乘以非零标量 $\lambda$。特别地，
+\[
+g_a(u_k)=\lambda u_k,\qquad g_a(u_i)=u_i\quad(i\ne k).
+\]
+它的矩阵可由单位矩阵把第 $k$ 行的元素都乘以 $\lambda$ 得到，因此 $\det g_a=\lambda$。
+
+\item \textbf{b 型：}
+\[
+g_b(t_1,\dots,t_k,\dots,t_n)=(t_1,\dots,t_k+t_j,\dots,t_n),\qquad j\ne k.
+\]
+即用“第 $k$ 个分量加上第 $j$ 个分量”替换第 $k$ 个分量。特别地，
+\[
+g_b(u_k)=u_k+u_j,\qquad g_b(u_i)=u_i\quad(i\ne k).
+\]
+其矩阵由单位矩阵把第 $k$ 行中的第 $j$ 个元素改为 1 得到，因此 $\det g_b=1$。
+
+\item \textbf{c 型：}
+\[
+g_c(t_1,\dots,t_i,\dots,t_j,\dots,t_n)=(t_1,\dots,t_j,\dots,t_i,\dots,t_n),\qquad i\ne j.
+\]
+即交换第 $i$ 与第 $j$ 个分量。特别地，
+\[
+g_c(u_i)=u_j,\qquad g_c(u_j)=u_i,\qquad g_c(u_k)=u_k\quad(k\ne i,j).
+\]
+其矩阵是把单位矩阵的第 $i$、$j$ 两行互换得到，因此 $\det g_c=-1$。
+\end{itemize}
+
+初等变换的逆变换仍是同一类型的初等变换。初等变换对应的矩阵称为\textbf{初等矩阵}。每个非奇异矩阵 $A$ 都可以通过左乘一串初等矩阵变为单位矩阵 $I$（这就是熟悉的高斯--若尔当消元过程）。因此
+\[
+I=T_r\cdots T_2T_1A,
+\]
+其中每个 $T_k$ 都是一个初等矩阵，从而
+\[
+A=T_r^{-1}\cdots T_2^{-1}T_1^{-1}.
+\]
+若 $A=m(g)$，这就给出了 $g$ 分解为初等变换复合的对应式。
+
+\subsection{15.10 重积分的变换公式}
+本章余下部分将致力于证明下述变换公式：
+
+\paragraph{定理 15.11.} 设 $T$ 是 $\mathbb{R}^n$ 的开子集，$g$ 是 $T$ 上的一个坐标变换。设 $f$ 是定义在像集 $g(T)$ 上的实值函数，并假设勒贝格积分
+\[
+\int_{g(T)}f(x)\,dx
+\]
+存在。则勒贝格积分
+\[
+\int_T f[g(t)]|J_g(t)|\,dt
+\]
+也存在，并且
+\[
+\int_{g(T)}f(x)\,dx=\int_T f[g(t)]|J_g(t)|\,dt. \tag{14}
+\]
+
+定理 15.11 的证明分三部分。第 1 部分先对每个线性坐标变换 $\alpha$ 证明公式；其推论是：对任意有限勒贝格测度的集合 $A\subset\mathbb{R}^n$，有
+\[
+\mu[\alpha(A)]=|\det\alpha|\,\mu(A).
+\]
+第 2 部分考虑一般坐标变换 $g$，证明当 $f$ 是一个紧立方体的特征函数时，公式 (14) 成立。这给出
+\[
+\mu(K)=\int_{g^{-1}(K)}|J_g(t)|\,dt, \tag{15}
+\]
+其中 $K$ 是 $g(T)$ 中任意紧立方体。第 3 部分再利用 (15) 推导出一般形式的 (14)。
+
+\subsection{15.11 线性坐标变换变换公式的证明}
+\paragraph{定理 15.12.} 设 $\alpha:\mathbb{R}^n\to\mathbb{R}^n$ 是线性坐标变换。若勒贝格积分
+\[
+\int_{\mathbb{R}^n}f(x)\,dx
+\]
+存在，则勒贝格积分
+\[
+\int_{\mathbb{R}^n}f[\alpha(t)]|J_\alpha(t)|\,dt
+\]
+也存在，且二者相等。
+
+\paragraph{证明.} 首先注意：如果定理对 $\alpha$ 和 $\beta$ 都成立，那么它对复合变换
+\[
+\gamma=\alpha\circ\beta
+\]
+也成立，因为
+\[
+\int_{\mathbb{R}^n}f(x)\,dx
+=
+\int_{\mathbb{R}^n}f[\alpha(t)]|J_\alpha(t)|\,dt
+=
+\int_{\mathbb{R}^n}f[\alpha(\beta(t))]|J_\alpha[\beta(t)]||J_\beta(t)|\,dt
+=
+\int_{\mathbb{R}^n}f[\gamma(t)]|J_\gamma(t)|\,dt,
+\]
+其中最后一步利用了
+\[
+J_\gamma(t)=J_\alpha[\beta(t)]J_\beta(t).
+\]
+因此，只要对每一个初等变换证明定理即可。并且，只需假设 $\det\alpha>0$ 即可。
+
+先设 $\alpha$ 是 a 型变换。具体地，假设它把向量 $t$ 的最后一个分量乘以非零常数 $\lambda$，即
+\[
+\alpha(t_1,\dots,t_n)=(t_1,\dots,t_{n-1},\lambda t_n).
+\]
+于是
+\[
+|J_\alpha(t)|=|\det\alpha|=|\lambda|.
+\]
+我们应用 Fubini 定理，把 $\mathbb{R}^n$ 上关于 $f$ 的积分写成 $\mathbb{R}^{n-1}$ 上一个 $(n-1)$ 重积分与 $\mathbb{R}^1$ 上一个一重积分的迭代。对一重积分再应用定理 10.17(b) 与 (c)，便得到
+\[
+\int_{\mathbb{R}^n}f(x)\,dx
+=
+\int_{\mathbb{R}^{n-1}}\left[\int_{-\infty}^{\infty}f(x_1,\dots,x_n)\,dx_n\right]dx_1\cdots dx_{n-1}
+\]
+\[
+=
+\int_{\mathbb{R}^{n-1}}\left[|\lambda|\int_{-\infty}^{\infty}f(x_1,\dots,x_{n-1},\lambda t_n)\,dt_n\right]dx_1\cdots dx_{n-1}
+\]
+\[
+=
+\int_{\mathbb{R}^{n-1}}\left[\int_{-\infty}^{\infty}f[\alpha(t)]|J_\alpha(t)|\,dt_n\right]dt_1\cdots dt_{n-1}
+\]
+\[
+=
+\int_{\mathbb{R}^n}f[\alpha(t)]|J_\alpha(t)|\,dt,
+\]
+其中最后一步使用了 Tonelli--Hobson 判别法。
+
+这就证明了 $\alpha$ 为 a 型时的结论。若 $\alpha$ 为 b 型，证明类似，只不过一维积分中使用的是定理 10.17(a)。而若 $\alpha$ 为 c 型，则只需用 Fubini 定理交换第 $i$ 与第 $j$ 个坐标的积分次序即可；在这种情形下，
+\[
+|J_\alpha(t)|=1.
+\]
+因此定理对一切初等变换都成立，从而对任意非奇异线性变换都成立。
+
+由此立即得到：
+
+\paragraph{定理 15.13.} 若 $\alpha:\mathbb{R}^n\to\mathbb{R}^n$ 是线性坐标变换，$A\subset\mathbb{R}^n$，并且勒贝格积分
+\[
+\int_{\alpha(A)}f(x)\,dx
+\]
+存在，则勒贝格积分
+\[
+\int_A f[\alpha(t)]|J_\alpha(t)|\,dt
+\]
+也存在，且二者相等。
+
+\paragraph{证明.} 定义函数
+\[
+\tilde f(x)=
+\begin{cases}
+ f(x),& x\in \alpha(A),\\
+ 0,& x\in \mathbb{R}^n-\alpha(A).
+\end{cases}
+\]
+于是
+\[
+\int_{\alpha(A)}f(x)\,dx=\int_{\mathbb{R}^n}\tilde f(x)\,dx.
+\]
+由定理 15.12，右端又等于
+\[
+\int_{\mathbb{R}^n}\tilde f[\alpha(t)]|J_\alpha(t)|\,dt.
+\]
+但当 $t\notin A$ 时，$\alpha(t)\notin \alpha(A)$，因而 $\tilde f[\alpha(t)]=0$；当 $t\in A$ 时，$\tilde f[\alpha(t)]=f[\alpha(t)]$。因此
+\[
+\int_{\mathbb{R}^n}\tilde f[\alpha(t)]|J_\alpha(t)|\,dt
+=
+\int_A f[\alpha(t)]|J_\alpha(t)|\,dt.
+\]
+综合起来便得
+\[
+\int_{\alpha(A)}f(x)\,dx=
+\int_A f[\alpha(t)]|J_\alpha(t)|\,dt.
+\]
+这就完成了证明。
+
+\paragraph{定理 15.14.} 设 $\alpha:\mathbb{R}^n\to\mathbb{R}^n$ 是线性坐标变换。若 $A\subset\mathbb{R}^n$ 具有有限勒贝格测度，则 $\alpha(A)$ 也具有有限勒贝格测度，并且
+\[
+\mu[\alpha(A)]=|\det\alpha|\,\mu(A). \tag{16}
+\]
+
+\paragraph{证明.} 令 $A=\alpha^{-1}(B)$，其中 $B=\alpha(A)$。由于 $\alpha^{-1}$ 也是坐标变换，故
+\[
+\mu(A)=\int_A dx=\int_B dx=\int_B |\det\alpha^{-1}|\,dt=|\det\alpha^{-1}|\mu(B).
+\]
+又因为 $|\det\alpha^{-1}|=(\det\alpha)^{-1}$，于是得到 (16)。
+
+\paragraph{定理 15.15.} 若 $A$ 是 $\mathbb{R}^n$ 中紧的 Jordan 可测集，则对任意线性坐标变换 $\alpha:\mathbb{R}^n\to\mathbb{R}^n$，像集 $\alpha(A)$ 也是紧的 Jordan 可测集，且其 Jordan 含量满足
+\[
+c[\alpha(A)]=|\det\alpha|\,c(A).
+\]
+
+\paragraph{证明.} 因为 $\alpha$ 在 $A$ 上连续，所以 $\alpha(A)$ 是紧的。要证明它是 Jordan 可测的，只需证明其边界的 Jordan 含量为零。这个结论可按定理 15.14 的证明方式得到，不过这里所出现的积分既可以看成勒贝格积分，也可以看成黎曼积分，因此有
+\[
+c[\alpha(A)]=|\det\alpha|\,c(A).
+\]
+从而 $\alpha(A)$ 是紧 Jordan 可测集，且其含量满足所要求的缩放公式。
+
+\subsection{15.12 紧立方体特征函数的变换公式证明}
+本节给出定理 15.11 证明的第 2 部分。整个部分中，我们都假设 $g$ 是 $\mathbb{R}^n$ 的开集 $T$ 上的一个坐标变换。目标是证明：对 $T$ 中任意紧立方体 $K$，都有
+\[
+\mu(K)=\int_{g^{-1}(K)}|J_g(t)|\,dt.
+\]
+为证明这个公式，需要若干辅助引理。
+
+为了简化叙述，我们在 $\mathbb{R}^n$ 上引入如下度量，而不用通常的欧氏度量：
+\[
+d(x,y)=\max_{1\le i\le n}|x_i-y_i|.
+\]
+这个度量在 3.13 节例 9 中已经出现过。本节中我们把
+\[
+\|x-y\|=d(x,y)
+\]
+作为记号。于是，以 $a$ 为中心、半径为 $r$ 的球 $B(a;r)$ 正好是一个边长为 $2r$ 的 $n$ 维立方体；也就是说，$B(a;r)$ 是 $n$ 个长度为 $2r$ 的一维区间的笛卡儿积，因此其测度为 $(2r)^n$。
+
+若 $\alpha:\mathbb{R}^n\to\mathbb{R}^n$ 是由矩阵 $(a_{ij})$ 表示的线性变换，即
+\[
+\alpha(x)=\left(\sum_{j=1}^n a_{1j}x_j,\dots,\sum_{j=1}^n a_{nj}x_j\right),
+\]
+则有估计
+\[
+\|\alpha(x)\|\le \|x\|\max_{1\le i\le n}\sum_{j=1}^n|a_{ij}|. \tag{17}
+\]
+并定义
+\[
+\|\alpha\|=\max_{1\le i\le n}\sum_{j=1}^n|a_{ij}|. \tag{18}
+\]
+这在所有从 $\mathbb{R}^n$ 到 $\mathbb{R}^n$ 的线性变换上定义了一个度量 $\|\alpha-\beta\|$。
+
+\paragraph{引理 1.} 设 $\alpha,\beta$ 是从 $\mathbb{R}^n$ 到 $\mathbb{R}^n$ 的线性变换，则：
+\begin{enumerate}[label=\alph*)]
+\item 存在某个满足 $\|x\|=1$ 的 $x$，使得 $\|\alpha\|=\|\alpha(x)\|$；
+\item 对任意 $x\in\mathbb{R}^n$，有
+\[
+\|\alpha(x)\|\le \|\alpha\|\,\|x\|;
+\]
+\item
+\[
+\|\alpha\circ\beta\|\le \|\alpha\|\,\|\beta\|;
+\]
+\item 对恒等变换 $I$，有 $\|I\|=1$。
+\end{enumerate}
+
+\paragraph{证明.} 设在式 (18) 中取到最大值的指标为 $i=p$。取向量 $x_p=1$，若 $a_{pj}\ge 0$ 则取 $x_j=1$，若 $a_{pj}<0$ 则取 $x_j=-1$，其余分量按此规则选定。于是 $\|x\|=1$，并且
+\[
+\|\alpha(x)\|=\|\alpha\|,
+\]
+从而得到 (a)。
+
+(b) 直接由 (17) 与 (18) 推出。为了证明 (c)，由 (b) 有
+\[
+\|(\alpha\circ\beta)(x)\|=\|\alpha[\beta(x)]\|\le \|\alpha\|\,\|\beta(x)\|\le \|\alpha\|\,\|\beta\|\,\|x\|.
+\]
+现在取一个满足 $\|x\|=1$ 且 $\|(\alpha\circ\beta)(x)\|=\|\alpha\circ\beta\|$ 的 $x$，便得到
+\[
+\|\alpha\circ\beta\|\le \|\alpha\|\,\|\beta\|.
+\]
+最后，若 $I$ 是恒等变换，则每一行绝对值和都等于 1，因此
+\[
+\|I\|=1.
+\]
+引理证毕。
+
+因为坐标变换 $g$ 在 $T$ 上可微，所以对每个 $t\in T$，全导数 $g'(t)$ 是一个从 $\mathbb{R}^n$ 到 $\mathbb{R}^n$ 的线性变换，其矩阵就是 Jacobi 矩阵 $Dg(t)=(D_jg_i(t))$。因此，代入 (18) 可得
+\[
+\|g'(t)\|=\max_{1\le i\le n}\sum_{j=1}^n|D_jg_i(t)|.
+\]
+由于各偏导数在 $T$ 上连续，故 $\|g'(t)\|$ 关于 $t$ 也是连续函数。若 $Q\subset T$ 是紧子集，则每个函数 $D_jg_i$ 在 $Q$ 上有界，因而 $\|g'(t)\|$ 也在 $Q$ 上有界。于是定义
+\[
+\lambda_g(Q)=\sup_{t\in Q}\|g'(t)\|=\sup_{t\in Q}\left\{\max_{1\le i\le n}\sum_{j=1}^n|D_jg_i(t)|\right\}. \tag{19}
+\]
+
+\paragraph{引理 2.} 设
+\[
+Q=\{x:\|x-a\|\le r\}
+\]
+是一个位于 $T$ 中、边长为 $2r$ 的紧立方体。则对每个 $x\in Q$ 有
+\[
+\|g(x)-g(a)\|\le r\,\lambda_g(Q). \tag{20}
+\]
+因此 $g(Q)$ 被包含在某个边长为 $2r\lambda_g(Q)$ 的立方体内。
+
+\paragraph{证明.} 由实值函数的中值定理，对于每个 $i$，都有
+\[
+g_i(x)-g_i(a)=\nabla g_i(z_i)\cdot (x-a)=\sum_{j=1}^n D_jg_i(z_i)(x_j-a_j),
+\]
+其中 $z_i$ 位于连接 $x$ 与 $a$ 的线段上。因此
+\[
+|g_i(x)-g_i(a)|
+\le
+\sum_{j=1}^n|D_jg_i(z_i)||x_j-a_j|
+\le
+\|x-a\|\sum_{j=1}^n|D_jg_i(z_i)|
+\le
+r\,\lambda_g(Q).
+\]
+对所有 $i$ 取最大值，就得到
+\[
+\|g(x)-g(a)\|\le r\,\lambda_g(Q),
+\]
+这就是 (20)。
+
+\paragraph{注记.} 不等式 (20) 表明 $g(Q)$ 落在一个体积为
+\[
+(2r\lambda_g(Q))^n=\{\lambda_g(Q)\}^n c(Q)
+\]
+的立方体中。
+
+\paragraph{引理 3.} 若 $A$ 是 $T$ 的任意紧 Jordan 可测子集，则 $g(A)$ 是 $g(T)$ 中紧 Jordan 可测子集。
+
+\paragraph{证明.} 集合 $g(A)$ 的紧性由 $g$ 的连续性立即得到。因为 $A$ 是 Jordan 可测的，所以其边界 $\partial A$ 的 Jordan 含量为 0。又因为 $g$ 是一一对应且连续的，所以
+\[
+\partial(g(A))=g(\partial A).
+\]
+因此，只需证明 $g(\partial A)$ 的 Jordan 含量为 0。
+
+任给 $\varepsilon>0$。存在有限个开区间 $A_1,\dots,A_m$ 位于 $T$ 中，使得这些区间测度之和小于 $\varepsilon$，并且
+\[
+\partial A\subset \bigcup_{i=1}^m A_i.
+\]
+由定理 15.1，这个并还可以表示成有限个互不相交立方体的并，其测度之和也小于 $\varepsilon$。若有必要，可把这些立方体与 $U(1)$ 相交，使它们都包含于 $U(1)$ 中，然后应用定理 15.1 重新分解。由于 $\partial A$ 紧，故只需其中有限多个立方体 $Q_1,\dots,Q_k$ 就已覆盖 $\partial A$。
+
+由引理 2，像集 $g(Q_i)$ 包含于一个测度不超过
+\[
+\{\lambda_g(Q_i)\}^n c(Q_i)
+\]
+的立方体中。令
+\[
+\lambda=\lambda_g(U(1)).
+\]
+则对每个 $i$，有 $\lambda_g(Q_i)\le \lambda$，于是 $g(\partial A)$ 被有限多个立方体所覆盖，并且这些立方体的测度之和不超过
+\[
+\lambda^n\sum_{i=1}^k c(Q_i)<\varepsilon\lambda^n.
+\]
+由于这对任意 $\varepsilon>0$ 都成立，所以 $g(\partial A)$ 的 Jordan 含量为 0。因此 $g(A)$ 是 Jordan 可测的。
+
+\paragraph{引理 4.} 设 $Q$ 是 $T$ 中一个紧立方体，$h=\alpha\circ g$，其中 $\alpha:\mathbb{R}^n\to\mathbb{R}^n$ 为任意非奇异线性变换。则
+\[
+c[g(Q)]\le |\det\alpha|^{-1}\{\lambda_h(Q)\}^n c(Q). \tag{21}
+\]
+
+\paragraph{证明.} 由引理 2 知
+\[
+c[g(Q)]\le \{\lambda_g(Q)\}^n c(Q).
+\]
+把这个不等式应用于坐标变换
+\[
+h=\alpha\circ g,
+\]
+便得
+\[
+c[h(Q)]\le \{\lambda_h(Q)\}^n c(Q).
+\]
+另一方面，由定理 15.15，
+\[
+c[h(Q)]=c[\alpha(g(Q))]=|\det\alpha|\,c[g(Q)].
+\]
+将其代回即可得到
+\[
+c[g(Q)]\le |\det\alpha|^{-1}\{\lambda_h(Q)\}^n c(Q),
+\]
+这就是 (21)。
+
+\paragraph{引理 5.} 设 $Q$ 是 $T$ 中一个紧立方体。则对任意 $\varepsilon>0$，存在 $\delta>0$，使得当 $t\in Q$ 且 $\|t-a\|<\delta$ 时，有
+\[
+\|g'(a)^{-1}g'(t)-I\|<1+\varepsilon. \tag{22}
+\]
+
+\paragraph{证明.} 函数 $\|g'(t)^{-1}\|$ 在紧集 $Q$ 上连续，因此有界。设对所有 $t\in Q$ 都有
+\[
+\|g'(t)^{-1}\|<M,
+\]
+其中 $M>0$。由于 $\|g'(t)\|$ 的连续性，存在 $\delta>0$，使得当 $\|t-a\|<\delta$ 时，
+\[
+\|g'(t)-g'(a)\|<\frac\varepsilon M.
+\]
+若 $I$ 表示恒等变换，则
+\[
+g'(a)^{-1}g'(t)-I=g'(a)^{-1}\bigl(g'(t)-g'(a)\bigr),
+\]
+从而当 $\|t-a\|<\delta$ 时，
+\[
+\|g'(a)^{-1}g'(t)-I\|
+\le
+\|g'(a)^{-1}\|\,\|g'(t)-g'(a)\|
+< M\cdot \frac\varepsilon M=
+\varepsilon.
+\]
+再由三角不等式
+\[
+\|g'(a)^{-1}g'(t)\|\le \|g'(a)^{-1}g'(t)-I\|+\|I\|<\varepsilon+1,
+\]
+便得到 (22)。
+
+\paragraph{引理 6.} 设 $Q$ 是 $T$ 中一个紧立方体，则
+\[
+c[g(Q)]\le \int_Q |J_g(t)|\,dt.
+\]
+
+\paragraph{证明.} 右端积分存在，因为被积函数在紧立方体 $Q$ 上连续且有界，所以它是一个黎曼积分。因此，给定任意 $\varepsilon>0$，存在 $Q$ 的一个划分 $P_\varepsilon$，使得对于任一比 $P_\varepsilon$ 更细的黎曼和 $S(P,|J_g|)$，都有
+\[
+\left|S(P,|J_g|)-\int_Q |J_g(t)|\,dt\right|<\varepsilon.
+\]
+取这样一个划分 $P$，把 $Q$ 分成有限多个小立方体 $Q_1,\dots,Q_m$，并且每个 $Q_i$ 的边长都小于引理 5 中的 $\delta$。设 $a_i$ 是 $Q_i$ 的中心，并令
+\[
+\alpha=g'(a_i)^{-1}.
+\]
+将引理 4 应用于坐标变换
+\[
+h=\alpha\circ g
+\]
+及立方体 $Q_i$，得到
+\[
+c[g(Q_i)]\le |\det\alpha|^{-1}\{\lambda_h(Q_i)\}^n c(Q_i).
+\]
+而由链式法则，
+\[
+h'(t)=\alpha'(x)g'(t),
+\qquad x=g(t).
+\]
+由于 $\alpha$ 是线性变换，所以 $\alpha'(x)=\alpha$，从而
+\[
+h'(t)=\alpha\circ g'(t)=g'(a_i)^{-1}g'(t).
+\]
+由引理 5 知，当 $t\in Q_i$ 时，
+\[
+\|h'(t)\|<1+\varepsilon.
+\]
+因此
+\[
+\lambda_h(Q_i)=\sup_{t\in Q_i}\|h'(t)\|\le 1+\varepsilon.
+\]
+又因为
+\[
+|\det\alpha|^{-1}=|\det g'(a_i)|,
+\]
+故上式给出
+\[
+c[g(Q_i)]\le |\det g'(a_i)|(1+\varepsilon)^n c(Q_i).
+\]
+对所有 $i$ 求和，得到
+\[
+c[g(Q)]\le \sum_{i=1}^m c[g(Q_i)]
+\le (1+\varepsilon)^n\sum_{i=1}^m |\det g'(a_i)|c(Q_i).
+\]
+右端正是关于函数 $|J_g|$ 的一个黎曼和，因此
+\[
+c[g(Q)]\le (1+\varepsilon)^n\left\{\int_Q |J_g(t)|\,dt+\varepsilon\right\}.
+\]
+令 $\varepsilon\to0$，便得
+\[
+c[g(Q)]\le \int_Q |J_g(t)|\,dt.
+\]
+引理证毕。
+
+\paragraph{引理 7.} 设 $K$ 是 $g(T)$ 中一个紧立方体，则
+\[
+\mu(K)\le \int_{g^{-1}(K)}|J_g(t)|\,dt. \tag{24}
+\]
+
+\paragraph{证明.} 右端积分存在，因为被积函数在紧集 $g^{-1}(K)$ 上连续。由引理 3 知，积分区域 $g^{-1}(K)$ 也是 Jordan 可测集。把 $g^{-1}(K)$ 的内部写成可数个互不相交立方体的并：
+\[
+\operatorname{int}g^{-1}(K)=\bigcup_{i=1}^{\infty}A_i,
+\]
+其中每个 $A_i$ 的闭包记为 $Q_i$。于是由定理 15.1 可写成
+\[
+\operatorname{int}g^{-1}(K)=\bigcup_{i=1}^{\infty}Q_i,
+\]
+其中 $\{Q_i\}$ 是一列闭立方体。因为积分 (24) 也是一个勒贝格积分，所以利用可数可加性以及引理 6，有
+\[
+\int_{g^{-1}(K)}|J_g(t)|\,dt
+=\sum_{i=1}^{\infty}\int_{Q_i}|J_g(t)|\,dt
+\ge \sum_{i=1}^{\infty} c[g(Q_i)].
+\]
+而 $g$ 在 $g^{-1}(K)$ 上是一一对应的，所以各个 $g(Q_i)$ 互不重叠，并且它们的并正好是 $K$ 的内部。因此
+\[
+\sum_{i=1}^{\infty} c[g(Q_i)]
+=\mu\left(\bigcup_{i=1}^{\infty}g(Q_i)\right)=\mu(K).
+\]
+于是得到
+\[
+\mu(K)\le \int_{g^{-1}(K)}|J_g(t)|\,dt.
+\]
+引理证毕。
+
+\paragraph{引理 8.} 设 $K$ 是 $g(T)$ 中一个紧立方体。若 $f$ 是定义在 $K$ 上、非负且有界的上函数，则积分
+\[
+\int_{g^{-1}(K)}f[g(t)]|J_g(t)|\,dt
+\]
+存在，并且
+\[
+\int_K f(x)\,dx\le \int_{g^{-1}(K)}f[g(t)]|J_g(t)|\,dt. \tag{25}
+\]
+
+\paragraph{证明.} 先对任意非负阶梯函数 $s$ 证明不等式。设 $K$ 被分成有限多个立方体
+\[
+K_1,\dots,K_r,
+\]
+并且对每个 $i$，当 $x\in K_i$ 时有
+\[
+s(x)=a_i\ge 0.
+\]
+由引理 7 对每个 $K_i$ 应用，得
+\[
+\int_{K_i} dx\le \int_{g^{-1}(K_i)}|J_g(t)|\,dt.
+\]
+两边乘以 $a_i$ 并对 $i$ 求和，即得
+\[
+\int_K s(x)\,dx\le \int_{g^{-1}(K)} s[g(t)]|J_g(t)|\,dt. \tag{26}
+\]
+
+现在设 $\{s_k\}$ 是一列递增的非负阶梯函数，几乎处处收敛到上函数 $f$。则对每个 $k$，(26) 都成立。令 $k\to\infty$，由勒贝格有界收敛定理可知右端积分存在，并得到
+\[
+\int_K f(x)\,dx\le \int_{g^{-1}(K)}f[g(t)]|J_g(t)|\,dt.
+\]
+这就是 (25)。
+
+\paragraph{定理 15.16.} 设 $K$ 是 $g(T)$ 中一个紧立方体，则
+\[
+\mu(K)=\int_{g^{-1}(K)}|J_g(t)|\,dt. \tag{27}
+\]
+
+\paragraph{证明.} 根据引理 7，只需证明反向不等式
+\[
+\int_{g^{-1}(K)}|J_g(t)|\,dt\le \mu(K). \tag{28}
+\]
+与引理 7 的证明类似，把 $\operatorname{int}g^{-1}(K)$ 写成一列互不重叠立方体的并
+\[
+\operatorname{int}g^{-1}(K)=\bigcup_{i=1}^{\infty}A_i=\bigcup_{i=1}^{\infty}Q_i,
+\]
+其中 $Q_i$ 是 $A_i$ 的闭包。于是
+\[
+\int_{g^{-1}(K)}|J_g(t)|\,dt=
+\sum_{i=1}^{\infty}\int_{Q_i}|J_g(t)|\,dt. \tag{29}
+\]
+现在对每个积分
+\[
+\int_{Q_i}|J_g(t)|\,dt
+\]
+应用引理 8，其中取
+\[
+f=|J_g|,
+\qquad h=g^{-1}.
+\]
+于是得到
+\[
+\int_{Q_i}|J_g(t)|\,dt
+\le
+\int_{g(Q_i)} |J_h(u)|\,|J_g[h(u)]|\,du.
+\]
+但因为 $h=g^{-1}$，链式法则给出
+\[
+J_h(u)J_g[h(u)]=1,
+\]
+故上式右端化为
+\[
+\int_{g(Q_i)}du=\mu[g(Q_i)].
+\]
+将此代入 (29)，便得
+\[
+\int_{g^{-1}(K)}|J_g(t)|\,dt
+\le
+\sum_{i=1}^{\infty}\mu[g(Q_i)]
+=
+\mu\left(\bigcup_{i=1}^{\infty}g(Q_i)\right)
+=
+\mu(K).
+\]
+这就证明了 (28)。结合引理 7，即得
+\[
+\mu(K)=\int_{g^{-1}(K)}|J_g(t)|\,dt.
+\]
+定理得证。
+
+\subsection{15.13 变换公式证明的完成}
+现在完成下列公式的证明：
+\[
+\int_{g(T)}f(x)\,dx=\int_T f[g(t)]|J_g(t)|\,dt. \tag{30}
+\]
+这里仍假设 $T$ 是 $\mathbb{R}^n$ 的开子集，$g$ 是 $T$ 上的坐标变换，并且左端积分存在。我们要证明右端积分也存在，且两者相等。证明将由左端积分的特殊情形——即积分区域是一个立方体 $K$——推导出来。
+
+\paragraph{定理 15.17.} 设 $K$ 是 $g(T)$ 中一个紧立方体，并假设勒贝格积分
+\[
+\int_K f(x)\,dx
+\]
+存在。则勒贝格积分
+\[
+\int_{g^{-1}(K)}f[g(t)]|J_g(t)|\,dt
+\]
+也存在，且二者相等。
+
+\paragraph{证明.} 先假设 $f$ 是 $K$ 上的上函数。则存在一列递增阶梯函数 $s_k\uparrow f$。由定理 15.16，对每个 $s_k$ 有
+\[
+\int_K s_k(x)\,dx=
+\int_{g^{-1}(K)}s_k[g(t)]|J_g(t)|\,dt.
+\]
+令
+\[
+f_k(t)=
+\begin{cases}
+s_k[g(t)]|J_g(t)|,& t\in g^{-1}(K),\\
+0,& t\in \mathbb{R}^n-g^{-1}(K).
+\end{cases}
+\]
+于是
+\[
+\int_{\mathbb{R}^n}f_k(t)\,dt=\int_K s_k(x)\,dx.
+\]
+当 $k\to\infty$ 时，右端趋于
+\[
+\int_K f(x)\,dx.
+\]
+由 Levi 定理，序列 $\{f_k\}$ 在 $\mathbb{R}^n$ 上几乎处处收敛到某个属于 $L(\mathbb{R}^n)$ 的函数。由于
+\[
+\lim_{k\to\infty}f_k(t)=
+\begin{cases}
+f[g(t)]|J_g(t)|,& t\in g^{-1}(K),\\
+0,& t\in \mathbb{R}^n-g^{-1}(K),
+\end{cases}
+\]
+几乎处处成立，因此积分
+\[
+\int_{g^{-1}(K)}f[g(t)]|J_g(t)|\,dt
+\]
+存在，并且等于
+\[
+\int_K f(x)\,dx.
+\]
+
+对一般可积函数 $f$，把它写成两个上函数之差，再分别应用刚才的结果即可。
+
+\paragraph{定理 15.11 的证明.} 现在假设积分
+\[
+\int_{g(T)}f(x)\,dx
+\]
+存在。由于 $g(T)$ 是开集，可写成一列互不相交立方体 $A_i$ 的并。记 $K_i$ 为 $A_i$ 的闭包。由可数可加性以及定理 15.17，有
+\[
+\int_{g(T)}f(x)\,dx
+=\sum_{i=1}^{\infty}\int_{K_i}f(x)\,dx
+=\sum_{i=1}^{\infty}\int_{g^{-1}(K_i)}f[g(t)]|J_g(t)|\,dt
+=\int_T f[g(t)]|J_g(t)|\,dt.
+\]
+这就完成了定理 15.11 的证明。
+
+\subsection*{习题（第15章，书页 430--433）}
+\begin{enumerate}[label=15.\arabic*]
+\item 若 $f\in L(T)$，其中 $T$ 是 $\mathbb{R}^2$ 中顶点为 $(0,0),(1,0),(0,1)$ 的三角形区域，证明
+\[
+\int_T f(x,y)\,d(x,y)
+=
+\int_0^1\left[\int_0^x f(x,y)\,dy\right]dx
+=
+\int_0^1\left[\int_y^1 f(x,y)\,dx\right]dy.
+\]
+
+\item 对固定常数 $0<c<1$，在 $\mathbb{R}^2$ 上定义函数
+\[
+f(x,y)=
+\begin{cases}
+(1-y)^cf(x-y)^c,& 0\le y<x,\ 0<x<1,\\
+0,& \text{其它情形}.
+\end{cases}
+\]
+证明 $f\in L(\mathbb{R}^2)$，并计算二重积分 $\int_{\mathbb{R}^2}f(x,y)\,d(x,y)$。
+
+\item 设 $S$ 是 $\mathbb{R}^2$ 的可测子集，且具有有限测度 $\mu(S)$。利用定义 15.4 的记号，证明
+\[
+\mu(S)=\int_{-\infty}^{\infty}\mu(S^x)\,dx=
+\int_{-\infty}^{\infty}\mu(S_y)\,dy.
+\]
+
+\item 令
+\[
+f(x,y)=e^{-xy}\sin x\sin y
+\qquad (x\ge0,\ y\ge0),
+\]
+其余地方令 $f(x,y)=0$。证明两个迭代积分
+\[
+\int_{\mathbb{R}^1}\left[\int_{\mathbb{R}^1}f(x,y)\,dx\right]dy,
+\qquad
+\int_{\mathbb{R}^1}\left[\int_{\mathbb{R}^1}f(x,y)\,dy\right]dx
+\]
+都存在且相等，但二重积分 $\int_{\mathbb{R}^2}f$ 不存在。并说明这为何不与 Tonelli--Hobson 判别法（定理 15.8）矛盾。
+
+\item 设
+\[
+f(x,y)=\frac{x^2-y^2}{(x^2+y^2)^2}
+\qquad (0\le x\le 1,\ 0\le y\le 1),
+\]
+并令 $f(0,0)=0$。证明迭代积分
+\[
+\int_0^1\left[\int_0^1 f(x,y)\,dy\right]dx
+\qquad\text{与}\qquad
+\int_0^1\left[\int_0^1 f(x,y)\,dx\right]dy
+\]
+都存在，但二者不相等。这说明 $f$ 在 $[0,1]\times[0,1]$ 上不是勒贝格可积的。
+
+\item 设
+\[
+I=[0,1]\times[0,1],
+\]
+并定义
+\[
+f(x,y)=
+\begin{cases}
+(x-y)/(x+y)^3,& (x,y)\in I,\ (x,y)\ne(0,0),\\
+0,& (x,y)=(0,0).
+\end{cases}
+\]
+通过考察迭代积分
+\[
+\int_0^1\left[\int_0^1 f(x,y)\,dy\right]dx
+\qquad\text{与}\qquad
+\int_0^1\left[\int_0^1 f(x,y)\,dx\right]dy
+\]
+证明 $f\notin L(I)$。
+
+\item 设
+\[
+I=[0,1]\times[1,+\infty),
+\qquad
+f(x,y)=e^{-xy}-2e^{-2xy}
+\qquad ((x,y)\in I).
+\]
+通过考察迭代积分证明 $f\notin L(I)$。
+
+\item 下列二重与三重积分变换公式在初等微积分中经常出现。将它们视为定理 15.11 的推论，并给出它们成立所需的 $T$ 与 $T'$ 的限制条件：
+\begin{enumerate}[label=\alph*)]
+\item
+\[
+\iint_T f(x,y)\,dx\,dy=
+\iint_{T'}f(r\cos\theta,r\sin\theta)\,r\,dr\,d\theta.
+\]
+\item
+\[
+\iiint_T f(x,y,z)\,dx\,dy\,dz=
+\iiint_{T'}f(r\cos\theta,r\sin\theta,z)\,r\,dr\,d\theta\,dz.
+\]
+\item
+\[
+\iiint_T f(x,y,z)\,dx\,dy\,dz=
+\iiint_{T'}f(\rho\cos\theta\sin\varphi,\rho\sin\theta\sin\varphi,\rho\cos\varphi)\,\rho^2\sin\varphi\,d\rho\,d\theta\,d\varphi.
+\]
+\end{enumerate}
+
+\item
+\begin{enumerate}[label=\alph*)]
+\item 通过把积分变换到极坐标，证明
+\[
+\int_{\mathbb{R}^2}e^{-(x^2+y^2)}\,d(x,y)=\pi.
+\]
+\item 利用 (a) 证明
+\[
+\int_{-\infty}^{\infty}e^{-x^2}\,dx=\sqrt\pi.
+\]
+\item 利用 (b) 证明：若 $\|x\|^2=x_1^2+\cdots+x_n^2$，则
+\[
+\int_{\mathbb{R}^n}e^{-\|x\|^2}\,d(x_1,\dots,x_n)=\pi^{n/2}.
+\]
+\item 利用 (b) 计算
+\[
+\int_{-\infty}^{\infty}e^{-tx^2}\,dx
+\qquad\text{与}\qquad
+\int_{-\infty}^{\infty}x^2e^{-tx^2}\,dx,
+\qquad t>0.
+\]
+\end{enumerate}
+
+\item 设 $V_n(a)$ 表示半径为 $a$ 的 $n$ 维球
+\[
+B(0;a)
+\]
+的 $n$ 维测度。本题给出公式
+\[
+V_n(a)=\frac{\pi^{n/2}a^n}{\Gamma\left(\frac n2+1\right)}
+\]
+的一种证明思路。
+\begin{enumerate}[label=\alph*)]
+\item 利用线性伸缩证明
+\[
+V_n(a)=a^nV_n(1).
+\]
+\item 当 $n\ge3$ 时，把 $V_n(1)$ 的积分表示为一个 $(n-2)$ 重积分与一个二重积分的迭代形式，再利用 (a) 对 $(n-2)$ 维球积分，导出递推公式
+\[
+V_n(1)=V_{n-2}(1)\int_0^{2\pi}\left[\int_0^1(1-r^2)^{(n/2)-1}r\,dr\right]d\theta
+=V_{n-2}(1)\frac{2\pi}{n}.
+\]
+\item 由 (b) 中的递推公式推出
+\[
+V_n(1)=\frac{\pi^{n/2}}{\Gamma\left(\frac n2+1\right)}.
+\]
+\end{enumerate}
+
+\item 参考习题 15.10，证明对每个 $k=1,2,\dots,n$，有
+\[
+\int_{B(0;1)}x_k^2\,d(x_1,\dots,x_n)=\frac{V_n(1)}{n+2}.
+\]
+
+\item 参考习题 15.10，把 $V_n(1)$ 表示为一个 $(n-1)$ 重积分与一个一重积分的迭代形式，得到递推公式
+\[
+V_n(1)=2V_{n-1}(1)\int_0^1(1-x^2)^{(n-1)/2}\,dx.
+\]
+令 $x=\cos t$，利用习题 15.10 的公式推出
+\[
+\int_0^{\pi/2}\cos^n t\,dt=
+\frac{\sqrt\pi}{2}\cdot
+\frac{\Gamma\left(\frac n2+\frac12\right)}{\Gamma\left(\frac n2+1\right)}.
+\]
+
+\item 若 $a>0$，设
+\[
+S_n(a)=\{(x_1,\dots,x_n):|x_1|+\cdots+|x_n|\le a\},
+\]
+并令 $V_n(a)$ 表示其 $n$ 维测度。本题给出公式
+\[
+V_n(a)=\frac{2^na^n}{n!}
+\]
+的一种证明。
+\begin{enumerate}[label=\alph*)]
+\item 利用线性伸缩证明
+\[
+V_n(a)=a^nV_n(1).
+\]
+\item 当 $n\ge2$ 时，把 $V_n(1)$ 表示为一个一重积分与一个 $(n-1)$ 重积分的迭代形式，再利用 (a) 证明
+\[
+V_n(1)=V_{n-1}(1)\int_{-1}^1(1-|x|)^{n-1}\,dx=
+\frac{2V_{n-1}(1)}{n},
+\]
+并推出
+\[
+V_n(1)=\frac{2^n}{n!}.
+\]
+\end{enumerate}
+
+\item 若 $a>0$ 且 $n\ge2$，令
+\[
+S_n(a)=\{(x_1,\dots,x_n):|x_i|+|x_n|\le a\text{ 对每个 }i=1,\dots,n-1\}.
+\]
+令 $V_n(a)$ 表示 $S_n(a)$ 的 $n$ 维测度。用习题 15.13 所提示的方法证明
+\[
+V_n(a)=2^na^n.
+\]
+
+\item 令 $Q_n(a)$ 表示 $n$ 维球 $B(0;a)$ 的“第一卦限”部分，即
+\[
+Q_n(a)=\{(x_1,\dots,x_n):\|x\|\le a\text{ 且 }0\le x_i\le a\text{ 对每个 }i=1,2,\dots,n\}.
+\]
+令
+\[
+f(x)=x_1\cdots x_n,
+\]
+证明
+\[
+\int_{Q_n(a)}f(x)\,dx=\frac{a^{2n}}{2^n n!}.
+\]
+\end{enumerate}
+
+\subsection*{进一步阅读参考文献（第15章）}
+\begin{enumerate}[label=15.\arabic*]
+\item Asplund, E., and Bungart, L., \textit{A First Course in Integration}. Holt, Rinehart, and Winston, New York, 1966.
+\item Bartle, R., \textit{The Elements of Integration}. Wiley, New York, 1966.
+\item Kestelman, H., \textit{Modern Theories of Integration}. Oxford University Press, 1937.
+\item Kovaraz, J., \textit{Mathematical Methods, Vol.~1}. Academic Press, New York, 1968.
+\item Riesz, F., and Sz.-Nagy, B., \textit{Functional Analysis}. L. Boron, translator. Ungar, New York, 1955.
+\end{enumerate}
+
+\end{document}
